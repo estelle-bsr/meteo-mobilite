@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Licence et usage commercial
+    url: https://github.com/estelle-bsr/meteo-mobilite/blob/main/docs/LEGAL.md
+    about: Conditions d'utilisation, usage en entreprise et données personnelles.

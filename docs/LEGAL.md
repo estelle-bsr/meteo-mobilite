@@ -8,7 +8,7 @@ Conformément à la loi pour la confiance dans l'économie numérique (LCEN, art
 
 - **Éditeur** : Estelle BOISSERIE, projet personnel non commercial.
 - **Contact** : par la page « Issues » du dépôt GitHub du projet.
-- **Hébergement de la démonstration** (si elle est publiée sur GitHub Pages) : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+- **Hébergement de la démonstration** ([estelle-bsr.github.io/meteo-mobilite](https://estelle-bsr.github.io/meteo-mobilite/)) : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
 
 Ces informations sont aussi affichées dans l'application (bouton « Sources & licence »).
 
@@ -40,15 +40,16 @@ Les sources publiques françaises (API Adresse, RTE éCO2mix, jours fériés, ca
 
 **Aucune donnée personnelle n'est collectée ni conservée par l'application.**
 
-| Question                             | Réponse                                                                                                                                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compte, inscription                  | Aucun                                                                                                                                                            |
-| Cookies, traceurs, mesure d'audience | Aucun ; aucun bandeau de consentement n'est donc nécessaire                                                                                                      |
-| Stockage dans le navigateur          | Aucun (ni `localStorage`, ni cookies, ni base locale)                                                                                                            |
-| Ce que saisit un visiteur            | Ville et adresses, envoyées uniquement au service de recherche ou d'itinéraire concerné, gardées **en mémoire** puis **effacées après 30 secondes d'inactivité** |
-| Adresse IP                           | Comme pour toute page web, les services de données contactés reçoivent l'adresse IP de l'appareil ; ils la traitent selon leur propre politique                  |
-| Polices de caractères                | Police du système : aucune requête vers un service de polices externe                                                                                            |
-| Liens et QR codes                    | Ils ouvrent des services tiers (Google Maps, franceinfo…), soumis à leurs propres règles                                                                         |
+| Question                             | Réponse                                                                                                                                                                                                                       |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compte, inscription                  | Aucun                                                                                                                                                                                                                         |
+| Cookies, traceurs, mesure d'audience | Aucun ; aucun bandeau de consentement n'est donc nécessaire                                                                                                                                                                   |
+| Stockage dans le navigateur          | Aucun (ni `localStorage`, ni cookies, ni base locale)                                                                                                                                                                         |
+| Ce que saisit un visiteur            | Ville et adresses, envoyées uniquement au service de recherche ou d'itinéraire concerné, gardées **en mémoire** puis **effacées après 30 secondes d'inactivité**                                                              |
+| Adresse IP                           | Comme pour toute page web, les services de données contactés reçoivent l'adresse IP de l'appareil ; ils la traitent selon leur propre politique                                                                               |
+| Hébergement de la démo               | GitHub Pages enregistre l'adresse IP des visiteurs pour la sécurité du service, selon la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement) |
+| Polices de caractères                | Police du système : aucune requête vers un service de polices externe                                                                                                                                                         |
+| Liens et QR codes                    | Ils ouvrent des services tiers (Google Maps, franceinfo…), soumis à leurs propres règles                                                                                                                                      |
 
 L'éditeur ne détenant aucune donnée, il n'y a rien à consulter, rectifier ou supprimer chez lui. Toute personne peut adresser une réclamation à la [CNIL](https://www.cnil.fr). Une entreprise qui installe la borne devient responsable de son propre déploiement (réseau, journalisation du serveur, affichage dans ses locaux).
 

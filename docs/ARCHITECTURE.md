@@ -129,7 +129,7 @@ All are free and keyless. Their terms are listed in [CREDITS.md](../CREDITS.md) 
 
 ## Quality gate
 
-Every npm script is listed in the README (« Commandes disponibles »). `npm run check` runs, in order: Prettier, oxlint (including at most 40 lines per function and JSDoc consistency), the JSDoc presence check, knip (dead code), Vitest, and the production build. It must pass before any change is merged.
+Every npm script is listed in the README (« Commandes disponibles »). `npm run check` runs, in order: Prettier, oxlint (including at most 40 lines per function and JSDoc consistency), the JSDoc presence check, knip (dead code), Vitest, and the production build. It must pass before any change is merged. GitHub Actions runs it on every push and pull request (`.github/workflows/ci.yml`) and, when `main` passes, publishes `dist/` on GitHub Pages.
 
 | Area           | What the tests cover                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------ |

@@ -40,6 +40,8 @@ Rules that every change must follow. Most are enforced automatically by `npm run
 
 ## Checks
 
+The same `npm run check` runs on GitHub for every push and pull request (`.github/workflows/ci.yml`); when `main` passes, the demo is published on GitHub Pages.
+
 ```bash
 npm run check        # everything below, in order
 npm run format       # Prettier (fixes)

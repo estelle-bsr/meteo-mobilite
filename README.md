@@ -1,5 +1,9 @@
 # Météo & Mobilité
 
+[![Vérifications](https://github.com/estelle-bsr/meteo-mobilite/actions/workflows/ci.yml/badge.svg)](https://github.com/estelle-bsr/meteo-mobilite/actions/workflows/ci.yml)
+
+**▶ Démo en ligne : [estelle-bsr.github.io/meteo-mobilite](https://estelle-bsr.github.io/meteo-mobilite/)** (passez le navigateur en plein écran avec `F11`)
+
 **Écran d'information pour le hall d'une entreprise** (borne tactile ou télévision). Huit pages défilent en boucle toute la journée : la météo, que porter, comment rentrer en polluant le moins possible, l'électricité du moment, les annonces internes, la France en un coup d'œil, l'actualité et les marchés.
 
 Projet personnel de portfolio, réalisé par Estelle BOISSERIE. Code sous licence **non commerciale** (voir [Licence et mentions légales](#licence-et-mentions-légales)).
@@ -40,6 +44,8 @@ Projet personnel de portfolio, réalisé par Estelle BOISSERIE. Code sous licenc
 | ![Chargement](docs/screenshots/chargement.png) | ![Hors ligne](docs/screenshots/hors-ligne.png) | ![Lieu introuvable](docs/screenshots/introuvable.png) | ![Mode nuit](docs/screenshots/nuit.png) |
 
 ## Essayer l'application
+
+Le plus simple : ouvrir la **[démo en ligne](https://estelle-bsr.github.io/meteo-mobilite/)**. Pour la lancer sur votre machine :
 
 **Prérequis** : [Node.js](https://nodejs.org) 22.12 ou plus récent (npm est inclus). Aucune clé d'API, aucun compte : toutes les données viennent de services publics gratuits.
 
