@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Electricity page.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'now' 'chart' 'mix';
+}
+
+:global([data-layout='kiosk']) .page {
+  grid-template-areas:
+    'now chart'
+    'now mix';
+  grid-template-columns: 4fr 8fr;
+  grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.chart {
+  grid-area: chart;
+}
+
+.mix {
+  grid-area: mix;
+}
+
+.loading {
+  composes: fill from '../styles/shared.module.css';
+}
+
+/* --- Intensity colours ---------------------------------------------------- */
+.now[data-level='very-low'] {
+  --level-color: var(--color-intensity-very-low);
+}
+.now[data-level='low'] {
+  --level-color: var(--color-intensity-low);
+}
+.now[data-level='medium'] {
+  --level-color: var(--color-intensity-medium);
+}
+.now[data-level='high'] {
+  --level-color: var(--color-intensity-high);
+}
+
+/* --- Current state ------------------------------------------------------- */
+.now {
+  composes: gradientCard from '../styles/shared.module.css';
+  grid-area: now;
+  justify-content: space-between;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--level-color) 22%, transparent),
+    color-mix(in srgb, var(--level-color) 3%, transparent) 70%
+  );
+}
+
+.eyebrow {
+  composes: eyebrow from '../styles/shared.module.css';
+}
+
+.intensity {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.intensityValue {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  color: var(--color-text-strong);
+}
+
+.intensityUnit {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+}
+
+.level {
+  composes: badge from '../styles/shared.module.css';
+  margin-top: var(--space-3);
+  font-size: var(--font-size-lg);
+  background: var(--level-color);
+}
+
+.extremes {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.extremes strong {
+  color: var(--color-text-strong);
+}
+
+/* --- Advice -------------------------------------------------------------- */
+.advice {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.advice[data-advice='good'] {
+  color: var(--color-success-soft);
+  background: color-mix(in srgb, var(--color-success) 15%, transparent);
+}
+
+.advice[data-advice='avoid'] {
+  color: var(--color-warning-soft);
+  background: color-mix(in srgb, var(--color-warning) 15%, transparent);
+}
+
+.adviceTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.adviceText {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Figures ------------------------------------------------------------- */
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.figure {
+  composes: sunken from '../styles/shared.module.css';
+  padding: var(--space-2) var(--space-3);
+}
+
+.figureName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.figureValue {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.forecast {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+/* --- Mix ----------------------------------------------------------------- */
+.mixContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--space-4);
+}
+
+.lowCarbon {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.lowCarbonShare {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success);
+}
+
+.bar {
+  display: flex;
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+/* --share: 0 to 1, set by the component. */
+.barPart {
+  width: calc(var(--share) * 100%);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-2) var(--space-6);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.legendShare {
+  margin-left: auto;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-strong);
+}
+
+.mix [data-source='nuclear'] {
+  background: var(--color-energy-nuclear);
+}
+.mix [data-source='wind'] {
+  background: var(--color-energy-wind);
+}
+.mix [data-source='solar'] {
+  background: var(--color-energy-solar);
+}
+.mix [data-source='hydro'] {
+  background: var(--color-energy-hydro);
+}
+.mix [data-source='bioenergy'] {
+  background: var(--color-energy-bioenergy);
+}
+.mix [data-source='gas'] {
+  background: var(--color-energy-gas);
+}
+.mix [data-source='oil'] {
+  background: var(--color-energy-oil);
+}
+.mix [data-source='coal'] {
+  background: var(--color-energy-coal);
+}
+
+.caption {
+  composes: footnote from '../styles/shared.module.css';
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

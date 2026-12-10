@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Outfit page.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'summary' 'essentials' 'accessories' 'timeline';
+}
+
+:global([data-layout='kiosk']) .page {
+  grid-template-areas:
+    'summary essentials'
+    'summary accessories'
+    'summary timeline';
+  grid-template-columns: 4fr 8fr;
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.loading {
+  composes: fill from '../styles/shared.module.css';
+}
+
+/* --- Band colours --------------------------------------------------------- */
+.page[data-band='freezing'] {
+  --band-color: var(--color-band-freezing);
+}
+.page[data-band='cold'] {
+  --band-color: var(--color-band-cold);
+}
+.page[data-band='cool'] {
+  --band-color: var(--color-band-cool);
+}
+.page[data-band='mild'] {
+  --band-color: var(--color-band-mild);
+}
+.page[data-band='warm'] {
+  --band-color: var(--color-band-warm);
+}
+.page[data-band='hot'] {
+  --band-color: var(--color-band-hot);
+}
+
+/* --- Summary ------------------------------------------------------------- */
+.summary {
+  composes: gradientCard from '../styles/shared.module.css';
+  grid-area: summary;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--band-color) 25%, transparent),
+    color-mix(in srgb, var(--band-color) 4%, transparent) 70%
+  );
+}
+
+.eyebrow {
+  composes: eyebrow from '../styles/shared.module.css';
+}
+
+.band {
+  composes: badge from '../styles/shared.module.css';
+  font-size: var(--font-size-lg);
+  background: var(--band-color);
+}
+
+.headline {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-strong);
+}
+
+.range {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.range strong {
+  color: var(--color-text-strong);
+}
+
+.footer {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.tip {
+  composes: sunken from '../styles/shared.module.css';
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text);
+}
+
+.tipIcon {
+  color: var(--color-warning);
+}
+
+/* --- Essentials ---------------------------------------------------------- */
+.essentials {
+  grid-area: essentials;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+:global([data-layout='kiosk']) .essentials {
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.essential {
+  composes: card from '../styles/shared.module.css';
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.essentialIcon {
+  width: fit-content;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  color: var(--band-color);
+  background: color-mix(in srgb, var(--band-color) 15%, transparent);
+}
+
+.essentialIcon > * {
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1.5;
+}
+
+.category {
+  composes: eyebrow from '../styles/shared.module.css';
+  color: var(--color-text-muted);
+}
+
+.itemLabel {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-text-strong);
+}
+
+/* --- Accessories --------------------------------------------------------- */
+.accessories {
+  grid-area: accessories;
+}
+
+.accessoryList {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+.accessory {
+  composes: tile from '../styles/shared.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.accessoryIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  stroke-width: 1.5;
+  color: var(--color-accent-soft);
+}
+
+.accessoryName {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.accessoryDetail {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.nothing {
+  margin: auto;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* --- Timeline ------------------------------------------------------------ */
+.timeline {
+  grid-area: timeline;
+}
+
+.hours {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.hour[data-now='true'] {
+  background: var(--color-surface-strong);
+}
+
+.hourTime {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.hourIcon {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.5;
+  color: var(--color-accent-soft);
+}
+
+.hourFeel {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.hourRain {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

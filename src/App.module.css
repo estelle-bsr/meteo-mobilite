@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Kiosk shell: background, top bar, current page and bottom navigation.
+   ========================================================================== */
+
+/* --- Shell --------------------------------------------------------------- */
+.shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow: hidden;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-background);
+}
+
+:global([data-layout='kiosk']) .shell {
+  height: 100dvh;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+}
+
+.page {
+  composes: pageIn from './styles/shared.module.css';
+}
+
+:global([data-layout='kiosk']) .page {
+  height: 100%;
+}
+
+.loading {
+  composes: fill from './styles/shared.module.css';
+}
+
+/* --- Ambient glow -------------------------------------------------------- */
+.glows {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow,
+.glowSecondary {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  filter: blur(var(--blur-glow));
+  transition: background-color var(--duration-slow);
+}
+
+.glow {
+  top: -33%;
+  left: -25%;
+  width: 70vw;
+  height: 70vw;
+  opacity: 0.2;
+}
+
+.glowSecondary {
+  right: -25%;
+  bottom: -33%;
+  width: 60vw;
+  height: 60vw;
+  opacity: 0.1;
+  background: var(--color-glow-secondary);
+}
+
+.glow[data-page='weather'] {
+  background: var(--color-glow-weather);
+}
+.glow[data-page='outfit'] {
+  background: var(--color-glow-outfit);
+}
+.glow[data-page='trip'] {
+  background: var(--color-glow-trip);
+}
+.glow[data-page='energy'] {
+  background: var(--color-glow-energy);
+}
+.glow[data-page='info'] {
+  background: var(--color-glow-info);
+}
+.glow[data-page='compare'] {
+  background: var(--color-glow-compare);
+}
+.glow[data-page='news'] {
+  background: var(--color-glow-news);
+}
+.glow[data-page='markets'] {
+  background: var(--color-glow-markets);
+}
+
+/* --- Night mode ---------------------------------------------------------- */
+/* A dark veil dims the whole screen; dialogs stay above it. */
+.nightVeil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-night-veil);
+  pointer-events: none;
+  background: var(--color-night-veil);
+  opacity: 0;
+  transition: opacity var(--duration-night);
+}
+
+.nightVeil[data-active='true'] {
+  opacity: 0.45;
+}
+
+/* --- Legal button -------------------------------------------------------- */
+.legalButton {
+  composes: button from './styles/shared.module.css';
+}
+
+.legalLabel {
+  composes: largeScreenLabel from './styles/shared.module.css';
+}

@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Compare page: France map and city tiles.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'map' 'cities';
+}
+
+:global([data-layout='kiosk']) .page {
+  grid-template-areas: 'map cities';
+  grid-template-columns: 4fr 8fr;
+}
+
+.mapPanel {
+  grid-area: map;
+}
+
+.mapHint {
+  margin: calc(-1 * var(--space-1)) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.map {
+  composes: fill from '../styles/shared.module.css';
+  display: flex;
+}
+
+:global([data-layout='kiosk']) .map {
+  flex: 1;
+  height: auto;
+}
+
+.message {
+  min-height: 1.25rem;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-accent-soft);
+}
+
+.cities {
+  grid-area: cities;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+}
+
+/* --- Header -------------------------------------------------------------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.highlightLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.highlightValue {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.warmest {
+  color: var(--color-temperature);
+}
+
+.driest {
+  color: var(--color-accent-soft);
+}
+
+.cleanest {
+  color: var(--color-success-soft);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.manage {
+  composes: button from '../styles/shared.module.css';
+}
+
+/* --- Tiles --------------------------------------------------------------- */
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+:global([data-layout='kiosk']) .grid {
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.tile {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  text-align: left;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.tile:hover {
+  background: var(--color-surface-strong);
+}
+
+.tile[data-home='true'] {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.tileHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tileTitle {
+  min-width: 0;
+}
+
+.tileName {
+  composes: truncate from '../styles/shared.module.css';
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.tileRegion {
+  composes: truncate from '../styles/shared.module.css';
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.airBadge {
+  composes: badge from '../styles/shared.module.css';
+  flex-shrink: 0;
+  font-size: var(--font-size-xs);
+}
+
+.tile [data-level='good'] {
+  background: var(--color-aqi-good);
+}
+.tile [data-level='fair'] {
+  background: var(--color-aqi-fair);
+}
+.tile [data-level='moderate'] {
+  background: var(--color-aqi-moderate);
+}
+.tile [data-level='poor'] {
+  background: var(--color-aqi-poor);
+}
+.tile [data-level='very-poor'] {
+  background: var(--color-aqi-very-poor);
+}
+.tile [data-level='extremely-poor'] {
+  background: var(--color-aqi-extremely-poor);
+}
+
+.weather {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.temperature {
+  display: block;
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  color: var(--color-text-strong);
+}
+
+.condition {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.weatherIcon {
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1.25;
+  color: var(--color-accent-soft);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.skeletonLarge {
+  width: 8rem;
+  height: 3.5rem;
+  min-height: 0;
+}
+
+.skeletonLine {
+  height: 1.25rem;
+  min-height: 0;
+}
+
+.retryAll {
+  align-self: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  color: var(--color-accent-soft);
+}

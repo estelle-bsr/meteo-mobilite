@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Demo panel: simulations of edge cases for testers.
+   ========================================================================== */
+
+.root {
+  position: relative;
+}
+
+.trigger {
+  composes: button from '../styles/shared.module.css';
+}
+
+.label {
+  composes: largeScreenLabel from '../styles/shared.module.css';
+}
+
+.activeDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning);
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: var(--z-dialog);
+  width: 20rem;
+  max-width: calc(100vw - 2rem);
+  margin-bottom: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-popover);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px var(--color-border);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.close {
+  display: flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.checkbox {
+  margin-top: var(--space-1);
+  accent-color: var(--color-accent);
+}
+
+.toggleName {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.hint {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.note {
+  composes: sunken from '../styles/shared.module.css';
+  margin-top: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.reset {
+  composes: buttonPrimary from '../styles/shared.module.css';
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

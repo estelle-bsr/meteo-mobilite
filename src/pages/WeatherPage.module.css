@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Weather page.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'current' 'chart' 'days' 'air';
+}
+
+:global([data-layout='kiosk']) .page {
+  grid-template-areas:
+    'current chart chart'
+    'current days air';
+  grid-template-columns: 4fr 5fr 3fr;
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.current {
+  grid-area: current;
+  min-height: 0;
+}
+
+.chart {
+  grid-area: chart;
+}
+
+.days {
+  grid-area: days;
+}
+
+.air {
+  grid-area: air;
+}
+
+.loading {
+  composes: fill from '../styles/shared.module.css';
+}
+
+/* --- Current conditions -------------------------------------------------- */
+.hero {
+  composes: gradientCard from '../styles/shared.module.css';
+  height: 100%;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--color-day-start), var(--color-day-end));
+}
+
+.hero[data-daytime='false'] {
+  background: linear-gradient(135deg, var(--color-night-start), var(--color-night-end));
+}
+
+.heroHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cityName {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.condition,
+.feel {
+  color: color-mix(in srgb, var(--color-text-strong) 75%, transparent);
+}
+
+.heroIcon {
+  width: 6rem;
+  height: 6rem;
+  stroke-width: 1.25;
+  color: var(--color-text-strong);
+}
+
+.temperature {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-text-strong);
+}
+
+.feel {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+/* --- Stats --------------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.stat {
+  composes: sunken from '../styles/shared.module.css';
+  background: color-mix(in srgb, var(--color-night-veil) 15%, transparent);
+}
+
+.statName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: color-mix(in srgb, var(--color-text-strong) 70%, transparent);
+}
+
+.statValue {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.heroFooter {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* The freshness label sits on the coloured card: lighter than its default grey. */
+.heroFooter > span {
+  color: color-mix(in srgb, var(--color-text-strong) 70%, transparent);
+}

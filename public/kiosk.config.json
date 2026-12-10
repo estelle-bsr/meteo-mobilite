@@ -1,0 +1,108 @@
+{
+  "demo": true,
+  "organisation": "Votre entreprise",
+  "welcome": "Bienvenue ! Cet écran est un exemple : chaque entreprise personnalise ces textes dans le fichier kiosk.config.json.",
+  "city": {
+    "id": 2988507,
+    "name": "Paris",
+    "country": "France",
+    "countryCode": "FR",
+    "region": "Île-de-France",
+    "latitude": 48.85341,
+    "longitude": 2.3488
+  },
+  "comparedCities": [
+    {
+      "id": 2988507,
+      "name": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "region": "Île-de-France",
+      "latitude": 48.85341,
+      "longitude": 2.3488
+    },
+    {
+      "id": 2996944,
+      "name": "Lyon",
+      "country": "France",
+      "countryCode": "FR",
+      "region": "Auvergne-Rhône-Alpes",
+      "latitude": 45.76404,
+      "longitude": 4.83566
+    },
+    {
+      "id": 2995469,
+      "name": "Marseille",
+      "country": "France",
+      "countryCode": "FR",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "latitude": 43.29695,
+      "longitude": 5.38107
+    },
+    {
+      "id": 3031582,
+      "name": "Bordeaux",
+      "country": "France",
+      "countryCode": "FR",
+      "region": "Nouvelle-Aquitaine",
+      "latitude": 44.84044,
+      "longitude": -0.5805
+    }
+  ],
+  "units": "metric",
+  "defaultTrip": {
+    "from": {
+      "name": "Gare de Lyon",
+      "context": "75012 Paris",
+      "latitude": 48.8443,
+      "longitude": 2.3743
+    },
+    "to": {
+      "name": "Champ-de-Mars",
+      "context": "75007 Paris",
+      "latitude": 48.8556,
+      "longitude": 2.2986
+    }
+  },
+  "pages": ["weather", "outfit", "trip", "energy", "info", "compare", "news", "markets"],
+  "ticker": [
+    "Exemple d'annonce : le restaurant d'entreprise propose un menu végétarien chaque jour.",
+    "Exemple d'annonce : pensez au vélo, des arceaux sont disponibles au sous-sol.",
+    "Exemple d'annonce : l'exercice d'évacuation aura lieu jeudi à 10 h."
+  ],
+  "announcements": [
+    {
+      "title": "Afterwork de fin d'année",
+      "text": "Rendez-vous au rooftop à 18 h 30. Exemple de contenu modifiable.",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Défi « Au travail à vélo »",
+      "text": "Chaque trajet à vélo compte pour l'équipe. Exemple de contenu modifiable."
+    },
+    {
+      "title": "Fermeture des bureaux",
+      "text": "Les locaux seront fermés le 25 décembre et le 1er janvier. Exemple de contenu modifiable.",
+      "date": "2026-12-24"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Paris",
+      "timeZone": "Europe/Paris"
+    },
+    {
+      "name": "Montréal",
+      "timeZone": "America/Toronto"
+    },
+    {
+      "name": "Londres",
+      "timeZone": "Europe/London"
+    },
+    {
+      "name": "Singapour",
+      "timeZone": "Asia/Singapore"
+    }
+  ],
+  "schoolZone": "Zone C"
+}

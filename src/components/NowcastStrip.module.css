@@ -1,0 +1,45 @@
+/* ==========================================================================
+   "Rain within the hour": sentence and quarter-hour bars.
+   ========================================================================== */
+
+.root {
+  composes: sunken from '../styles/shared.module.css';
+  background: color-mix(in srgb, var(--color-night-veil) 15%, transparent);
+}
+
+.sentence {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  height: 2.5rem;
+  margin-top: var(--space-2);
+}
+
+/* --height: 0 to 1, rain amount on the bar scale, set by the component. */
+.bar {
+  flex: 1;
+  min-height: 8%;
+  height: calc(var(--height) * 100%);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text-strong) 20%, transparent);
+}
+
+.bar[data-rain='true'] {
+  background: var(--color-rain-soft);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: color-mix(in srgb, var(--color-text-strong) 60%, transparent);
+}

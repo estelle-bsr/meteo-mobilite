@@ -1,0 +1,163 @@
+/* ==========================================================================
+   News page: franceinfo headlines (titles only).
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+:global([data-layout='kiosk']) .page {
+  height: 100%;
+}
+
+.body {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'featured' 'list';
+}
+
+:global([data-layout='kiosk']) .body {
+  flex: 1;
+  min-height: 0;
+  grid-template-areas: 'featured list';
+  grid-template-columns: 7fr 5fr;
+}
+
+.list {
+  grid-area: list;
+}
+
+.loading {
+  composes: fill from '../styles/shared.module.css';
+}
+
+/* --- Categories ---------------------------------------------------------- */
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tab {
+  composes: button from '../styles/shared.module.css';
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-text-inverse);
+  background: var(--color-text-strong);
+}
+
+/* --- Featured headline --------------------------------------------------- */
+.featured {
+  composes: gradientCard pageIn from '../styles/shared.module.css';
+  grid-area: featured;
+  justify-content: space-between;
+  padding: var(--space-8);
+  background: linear-gradient(135deg, var(--color-surface-strong), var(--color-surface));
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.headline {
+  margin-top: var(--space-5);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--color-text-strong);
+}
+
+.readMore {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.qr {
+  width: 8rem;
+  height: 8rem;
+}
+
+.readText {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-soft);
+}
+
+/* --- Headline list ------------------------------------------------------- */
+.headlines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: 0;
+}
+
+.headlineButton {
+  display: flex;
+  width: 100%;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  text-align: left;
+}
+
+.headlineButton:hover {
+  background: var(--color-surface);
+}
+
+.headlineButton[aria-current='true'] {
+  background: var(--color-surface-strong);
+}
+
+.age {
+  width: 4rem;
+  flex-shrink: 0;
+  padding-top: 2px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.copyright {
+  composes: footnote from '../styles/shared.module.css';
+  margin-top: var(--space-2);
+}
+
+.empty {
+  margin: auto;
+  color: var(--color-text-muted);
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

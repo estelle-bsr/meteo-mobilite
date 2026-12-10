@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Bottom navigation: one tab per page and the side buttons.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+:global([data-layout='kiosk']) .nav,
+:global([data-layout='kiosk']) .tabs {
+  flex-wrap: nowrap;
+}
+
+/* --- Tabs ---------------------------------------------------------------- */
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.tab:hover {
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+}
+
+.tab[aria-current='page'] {
+  color: var(--color-text-strong);
+  background: var(--color-surface-strong);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.tabIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Progress bar: shows when the next page will come (pure CSS animation). */
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--color-accent);
+  animation: progress var(--rotation-ms) linear forwards;
+}
+
+.progressPaused {
+  composes: progress;
+  animation: none;
+  opacity: 0.3;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* --- Side buttons -------------------------------------------------------- */
+.pauseButton {
+  composes: button from '../styles/shared.module.css';
+  position: relative;
+}
+
+.pauseDot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning);
+  box-shadow: 0 0 0 2px var(--color-background);
+}
+
+.buttonLabel {
+  composes: largeScreenLabel from '../styles/shared.module.css';
+}
+
+/* Same width whether the label says "Pause" or "Lecture auto": the bar never moves. */
+@media (min-width: 1536px) {
+  .pauseButton {
+    min-width: 8.5rem;
+  }
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Company information page: announcements, offices, holidays.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.page {
+  composes: pageGrid from '../styles/shared.module.css';
+  /* Stacked layout (phone, portrait): one area per row. */
+  grid-template-areas: 'welcome' 'offices' 'holidays' 'school';
+}
+
+:global([data-layout='kiosk']) .page {
+  grid-template-areas:
+    'welcome offices offices'
+    'welcome holidays school';
+  grid-template-columns: 5fr 3.5fr 3.5fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.offices {
+  grid-area: offices;
+}
+
+.holidays {
+  grid-area: holidays;
+}
+
+.school {
+  grid-area: school;
+}
+
+.loading {
+  composes: fill from '../styles/shared.module.css';
+}
+
+/* --- Welcome and announcements ------------------------------------------ */
+.welcome {
+  composes: gradientCard from '../styles/shared.module.css';
+  grid-area: welcome;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-warning) 20%, transparent),
+    color-mix(in srgb, var(--color-warning) 5%, transparent)
+  );
+}
+
+.organisation {
+  composes: eyebrow from '../styles/shared.module.css';
+  color: var(--color-warning-soft);
+}
+
+.welcomeText {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  color: var(--color-text-strong);
+}
+
+.announcements {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.announcement {
+  composes: sunken from '../styles/shared.module.css';
+  padding: var(--space-4);
+}
+
+.announcementTitle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.announcementIcon {
+  color: var(--color-warning);
+}
+
+.announcementDate {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-warning-soft);
+}
+
+.announcementDate::first-letter {
+  text-transform: uppercase;
+}
+
+.announcementText {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--space-1);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.demoNotice {
+  composes: tile from '../styles/shared.module.css';
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* --- Offices ------------------------------------------------------------- */
+.officeList {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.office {
+  composes: tile from '../styles/shared.module.css';
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.officeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.officeName {
+  composes: truncate from '../styles/shared.module.css';
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.day {
+  color: var(--color-warning);
+}
+
+.night {
+  color: var(--color-info);
+}
+
+.officeTime {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-light);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-strong);
+}
+
+.officeStatus {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.open {
+  color: var(--color-success-soft);
+}
+
+/* --- Holidays ------------------------------------------------------------ */
+.dateList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--space-2);
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.dateTexts {
+  min-width: 0;
+}
+
+.dateName {
+  composes: truncate from '../styles/shared.module.css';
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+}
+
+.dateDetail {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.dateDetail::first-letter {
+  text-transform: uppercase;
+}
+
+.countdown {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.bridge {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success-soft);
+}
+
+.current {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success-soft);
+  background: color-mix(in srgb, var(--color-success) 15%, transparent);
+}
+
+.disabled {
+  margin: auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

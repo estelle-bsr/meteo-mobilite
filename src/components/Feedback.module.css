@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Feedback states: loading skeletons and error messages.
+   ========================================================================== */
+
+/* --- Skeleton ------------------------------------------------------------ */
+.skeleton {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.loadingArea {
+  display: flex;
+  min-height: 0;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* --- Error --------------------------------------------------------------- */
+.error {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.errorCompact {
+  composes: error;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+.errorIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-danger);
+}
+
+.errorCompact .errorIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.message {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.retry {
+  composes: buttonPrimary from '../styles/shared.module.css';
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

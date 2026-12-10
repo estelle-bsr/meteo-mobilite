@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Search result rows (cities and addresses).
+   ========================================================================== */
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.flag {
+  font-size: var(--font-size-xl);
+}
+
+.pin {
+  color: var(--color-accent-soft);
+}
+
+.texts {
+  min-width: 0;
+}
+
+.name {
+  composes: truncate from '../styles/shared.module.css';
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+}
+
+.context {
+  composes: truncate from '../styles/shared.module.css';
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

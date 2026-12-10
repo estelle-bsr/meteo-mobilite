@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Top bar: brand, displayed city, announcements, status and clock.
+   ========================================================================== */
+
+/* --- Layout -------------------------------------------------------------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand,
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tickerSlot {
+  display: none;
+  flex: 1;
+  min-width: 0;
+}
+
+:global([data-layout='kiosk']) .tickerSlot {
+  display: block;
+}
+
+/* --- Brand --------------------------------------------------------------- */
+.logo {
+  display: flex;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-strong);
+  background: linear-gradient(135deg, var(--color-brand-start), var(--color-brand-end));
+}
+
+.logo svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.appName {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-strong);
+}
+
+.cityButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.cityButton:hover {
+  color: var(--color-text-strong);
+}
+
+.pin {
+  color: var(--color-accent-soft);
+}
+
+.region {
+  color: var(--color-text-subtle);
+}
+
+/* --- Status chips -------------------------------------------------------- */
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.night {
+  composes: chip;
+  color: var(--color-info);
+  background: color-mix(in srgb, var(--color-info) 15%, transparent);
+}
+
+.offline {
+  composes: chip;
+  color: var(--color-warning-soft);
+  background: color-mix(in srgb, var(--color-warning) 15%, transparent);
+}
+
+/* --- Clock --------------------------------------------------------------- */
+.clock {
+  text-align: right;
+}
+
+.time {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-strong);
+}
+
+.date {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from '../styles/shared.module.css';
+}

@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Panel: card frame shared by every section.
+   ========================================================================== */
+
+.panel {
+  composes: card from '../styles/shared.module.css';
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.icon {
+  display: flex;
+  color: var(--color-accent-soft);
+}

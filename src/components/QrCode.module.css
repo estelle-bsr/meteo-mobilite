@@ -1,0 +1,14 @@
+/* ==========================================================================
+   QR code: white background and quiet zone, required by phone cameras.
+   ========================================================================== */
+
+.qr {
+  flex-shrink: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-text-strong);
+}
+
+.modules {
+  fill: var(--color-text-inverse);
+}

@@ -1,0 +1,87 @@
+/* ==========================================================================
+   France map: regions coloured by the temperature of their capital.
+   ========================================================================== */
+
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.map {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+/* --- Regions ------------------------------------------------------------- */
+.region {
+  cursor: pointer;
+  outline: none;
+}
+
+/* --ratio: 0 (cold) to 1 (hot), set by the component; the hue goes from blue to red. */
+.shape {
+  fill: hsl(calc(var(--hue-cold) - var(--ratio) * (var(--hue-cold) - var(--hue-hot))) 75% 55%);
+  fill-opacity: 0.6;
+  stroke: var(--color-dialog);
+  stroke-width: 1.5;
+  transition: fill-opacity var(--duration-fast);
+}
+
+.shape[data-loading='true'] {
+  fill: var(--color-surface-strong);
+}
+
+.region:hover .shape {
+  fill-opacity: 0.9;
+}
+
+.region[aria-pressed='true'] .shape {
+  fill-opacity: 0.95;
+  stroke: var(--color-text-strong);
+  stroke-width: 3;
+}
+
+.region:focus-visible .shape {
+  stroke: var(--color-accent-soft);
+  stroke-width: 3;
+}
+
+/* --- Labels -------------------------------------------------------------- */
+.capital {
+  fill: var(--color-dialog);
+  stroke: var(--color-text-strong);
+  stroke-width: 2;
+}
+
+.temperature {
+  fill: var(--color-text-strong);
+  font-size: 34px; /* SVG user units: the map is drawn on a 1000-unit-wide canvas */
+  font-weight: var(--font-weight-semibold);
+  paint-order: stroke;
+  stroke: var(--color-dialog);
+  stroke-width: 6;
+}
+
+/* --- Legend -------------------------------------------------------------- */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.scale {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right in hsl decreasing hue,
+    hsl(var(--hue-cold) 75% 55%),
+    hsl(var(--hue-hot) 75% 55%)
+  );
+}

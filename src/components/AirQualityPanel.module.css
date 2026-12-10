@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Air quality and pollen.
+   ========================================================================== */
+
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* --- Index --------------------------------------------------------------- */
+.index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.value {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-text-strong);
+}
+
+.badge {
+  composes: badge from '../styles/shared.module.css';
+}
+
+.advice {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.root [data-level='good'] {
+  --level-color: var(--color-aqi-good);
+}
+.root [data-level='fair'] {
+  --level-color: var(--color-aqi-fair);
+}
+.root [data-level='moderate'] {
+  --level-color: var(--color-aqi-moderate);
+}
+.root [data-level='poor'] {
+  --level-color: var(--color-aqi-poor);
+}
+.root [data-level='very-poor'] {
+  --level-color: var(--color-aqi-very-poor);
+}
+.root [data-level='extremely-poor'] {
+  --level-color: var(--color-aqi-extremely-poor);
+}
+
+.badge,
+.segment,
+.marker {
+  background: var(--level-color);
+}
+
+/* --- Scale --------------------------------------------------------------- */
+.scale {
+  position: relative;
+}
+
+.segments {
+  display: flex;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+.segment {
+  flex: 1;
+  opacity: 0.8;
+}
+
+/* --position: 0 to 1 along the scale, set by the component. */
+.marker {
+  position: absolute;
+  top: -0.25rem;
+  left: calc(var(--position) * 100%);
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--color-dialog);
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+}
+
+/* --- Pollutants ---------------------------------------------------------- */
+.pollutants {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.pollutant {
+  composes: tile from '../styles/shared.module.css';
+  padding: var(--space-2);
+  text-align: center;
+}
+
+.pollutantName {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.pollutantValue {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.unit {
+  composes: footnote from '../styles/shared.module.css';
+  text-align: right;
+}
+
+/* --- Pollen -------------------------------------------------------------- */
+.pollen {
+  composes: tile from '../styles/shared.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.pollenLabel {
+  color: var(--color-text-muted);
+}
+
+.pollenValue {
+  composes: truncate from '../styles/shared.module.css';
+  margin-left: auto;
+  font-weight: var(--font-weight-semibold);
+}
+
+.pollen[data-pollen='none'] {
+  color: var(--color-pollen-none);
+}
+.pollen[data-pollen='low'] {
+  color: var(--color-pollen-low);
+}
+.pollen[data-pollen='moderate'] {
+  color: var(--color-pollen-moderate);
+}
+.pollen[data-pollen='high'] {
+  color: var(--color-pollen-high);
+}
+
+.empty {
+  composes: footnote from '../styles/shared.module.css';
+}

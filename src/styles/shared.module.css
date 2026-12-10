@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Shared building blocks, reused by components through `composes`.
+   ========================================================================== */
+
+/* --- Surfaces ------------------------------------------------------------ */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.tile {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+}
+
+.sunken {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  transition: background var(--duration-fast);
+}
+
+.button:hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text-strong);
+}
+
+.buttonPrimary {
+  composes: button;
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
+  box-shadow: none;
+}
+
+.buttonPrimary:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-text-inverse);
+}
+
+.buttonPrimary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Text ---------------------------------------------------------------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.footnote {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-inverse);
+}
+
+.truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Motion -------------------------------------------------------------- */
+.pageIn {
+  animation: page-in var(--duration-page) var(--easing-out);
+}
+
+.spin {
+  animation: spin var(--duration-slow) linear infinite;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Responsive labels --------------------------------------------------- */
+/* Button label shown on large screens only, always read by screen readers. */
+.largeScreenLabel {
+  composes: visuallyHidden;
+}
+
+@media (min-width: 1536px) {
+  .largeScreenLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* --- Page layout --------------------------------------------------------- */
+/* Pages stack their sections; on the kiosk layout each page fills the screen height. */
+.pageGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+:global([data-layout='kiosk']) .pageGrid {
+  height: 100%;
+}
+
+/* Fixed height when stacked, fills its grid area on the kiosk layout. */
+.fill {
+  height: 20rem;
+  min-height: 0;
+}
+
+:global([data-layout='kiosk']) .fill {
+  height: 100%;
+}
+
+.gradientCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  padding: var(--space-7);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}

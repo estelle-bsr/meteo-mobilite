@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Leaflet overrides: dark map background and discreet attribution.
+   ========================================================================== */
+
+.leaflet-container.leaflet-container {
+  background: var(--color-dialog);
+  font: inherit;
+}
+
+.leaflet-control-attribution {
+  font-size: var(--font-size-2xs);
+  background: color-mix(in srgb, var(--color-dialog) 70%, transparent) !important;
+  color: var(--color-text-muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-text-secondary) !important;
+}
+
+/* OpenStreetMap tiles are light: inverting them gives a dark map matching the theme. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}

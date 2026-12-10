@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Modal dialog.
+   ========================================================================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh var(--space-4) var(--space-4);
+  background: var(--color-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 42rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-dialog);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px var(--color-border);
+}
+
+.wide {
+  max-width: 56rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.close {
+  display: flex;
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.close:hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text-strong);
+}

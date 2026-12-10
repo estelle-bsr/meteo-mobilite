@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Custom icons missing from Lucide, drawn in the same style. The SVG files
+   live in src/assets/icons; the mask lets them take the current text colour.
+   ========================================================================== */
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.trousers {
+  composes: icon;
+  mask-image: url('../assets/icons/trousers.svg');
+}
+
+.scarf {
+  composes: icon;
+  mask-image: url('../assets/icons/scarf.svg');
+}

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Combobox: search field with a list of suggestions.
+   ========================================================================== */
+
+/* --- Field --------------------------------------------------------------- */
+.root {
+  position: relative;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-3) 5rem var(--space-3) 3rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.searchIcon,
+.loader,
+.clear {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.searchIcon {
+  left: var(--space-4);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.loader {
+  right: 3rem;
+  color: var(--color-accent);
+}
+
+.spinning {
+  composes: spin from '../styles/shared.module.css';
+}
+
+.clear {
+  right: var(--space-3);
+  display: flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.clear:hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text-strong);
+}
+
+/* --- Suggestions --------------------------------------------------------- */
+.panel {
+  position: absolute;
+  z-index: var(--z-popover);
+  width: 100%;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px var(--color-border);
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.statusError {
+  composes: status;
+  color: var(--color-danger-soft);
+}
+
+.hint {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.option {
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+}
+
+.option[aria-selected='true'] {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}

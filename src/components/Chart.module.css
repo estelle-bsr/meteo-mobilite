@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Charts (Recharts): container sizing, legend and screen-reader summary.
+   ========================================================================== */
+
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatchLine {
+  width: 1rem;
+  height: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-temperature);
+}
+
+.swatchBar {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--color-rain);
+  opacity: 0.6;
+}
+
+/* Fixed height when stacked; fills the panel on the kiosk layout. */
+.plot {
+  height: 14rem;
+  min-height: 0;
+}
+
+:global([data-layout='kiosk']) .plot {
+  flex: 1;
+  height: auto;
+}
+
+.caption {
+  composes: footnote from '../styles/shared.module.css';
+  margin-top: var(--space-2);
+}

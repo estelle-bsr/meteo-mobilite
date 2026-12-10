@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Pickers: city picker and trip editor dialogs.
+   ========================================================================== */
+
+/* --- City picker --------------------------------------------------------- */
+.sectionLabel {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  composes: button from '../styles/shared.module.css';
+  font-weight: var(--font-weight-regular);
+}
+
+.chipIcon {
+  color: var(--color-accent-soft);
+}
+
+.warning {
+  composes: sunken from '../styles/shared.module.css';
+  font-size: var(--font-size-sm);
+  color: var(--color-warning-soft);
+}
+
+.cityList {
+  margin-top: var(--space-5);
+}
+
+.cityRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.cityName {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+}
+
+.cityRegion {
+  margin-left: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.remove {
+  display: flex;
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.remove:hover {
+  color: var(--color-danger-soft);
+  background: color-mix(in srgb, var(--color-danger) 15%, transparent);
+}
+
+.remove:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* --- Trip editor --------------------------------------------------------- */
+.fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.placeField {
+  composes: tile from '../styles/shared.module.css';
+  padding: var(--space-4);
+}
+
+.placeTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.placeName {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.dot[data-end='from'] {
+  background: var(--color-marker-start);
+}
+
+.dot[data-end='to'] {
+  background: var(--color-marker-end);
+}
+
+.swapRow {
+  display: flex;
+  justify-content: center;
+}
+
+.swap {
+  composes: button from '../styles/shared.module.css';
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.cancel {
+  composes: button from '../styles/shared.module.css';
+  box-shadow: none;
+  background: none;
+}
+
+.submit {
+  composes: buttonPrimary from '../styles/shared.module.css';
+}
+
+.footnote {
+  composes: footnote from '../styles/shared.module.css';
+  margin-top: var(--space-4);
+}
