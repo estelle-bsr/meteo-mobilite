@@ -88,14 +88,14 @@ Toutes se lancent depuis le dossier du projet. Elles sont déclarées dans `pack
 
 ## Documentation
 
-| Pour…                                    | Document                                             | Langue   |
-| ---------------------------------------- | ---------------------------------------------------- | -------- |
-| Installer et personnaliser une borne     | [docs/CONFIGURATION.md](docs/CONFIGURATION.md)       | Français |
-| Comprendre l'identité visuelle           | [docs/CHARTE-GRAPHIQUE.md](docs/CHARTE-GRAPHIQUE.md) | Français |
-| Connaître le cadre juridique             | [docs/LEGAL.md](docs/LEGAL.md)                       | Français |
-| Reprendre ou faire évoluer le code       | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         | Anglais  |
-| Contribuer en respectant les règles      | [CONTRIBUTING.md](CONTRIBUTING.md)                   | Anglais  |
-| Voir toutes les sources et bibliothèques | [CREDITS.md](CREDITS.md)                             | Français |
+| Pour…                                    | Document                                             |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Installer et personnaliser une borne     | [docs/CONFIGURATION.md](docs/CONFIGURATION.md)       |
+| Comprendre l'identité visuelle           | [docs/CHARTE-GRAPHIQUE.md](docs/CHARTE-GRAPHIQUE.md) |
+| Connaître le cadre juridique             | [docs/LEGAL.md](docs/LEGAL.md)                       |
+| Reprendre ou faire évoluer le code       | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         |
+| Contribuer en respectant les règles      | [CONTRIBUTING.md](CONTRIBUTING.md)                   |
+| Voir toutes les sources et bibliothèques | [CREDITS.md](CREDITS.md)                             |
 
 ## Technologies
 

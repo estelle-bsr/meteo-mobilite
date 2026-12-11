@@ -1,49 +1,49 @@
 # Architecture
 
-Technical handover document: how the application is built, how data flows, and how to extend it. For the visual rules see [CHARTE-GRAPHIQUE.md](CHARTE-GRAPHIQUE.md) (French); for code conventions see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Document de passation technique : comment l'application est construite, comment circulent les données et comment la faire évoluer. Pour les règles visuelles, voir [CHARTE-GRAPHIQUE.md](CHARTE-GRAPHIQUE.md) ; pour les conventions de code, voir [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Overview
+## Vue d'ensemble
 
-A static single-page application (no backend, no database). The browser calls public APIs directly; everything specific to a company lives in `public/kiosk.config.json`.
+Une application web statique d'une seule page (ni serveur applicatif, ni base de données). Le navigateur appelle directement des API publiques ; tout ce qui est propre à une entreprise se trouve dans `public/kiosk.config.json`.
 
-| Concern         | Choice                                                                             |
-| --------------- | ---------------------------------------------------------------------------------- |
-| UI              | React 19 + TypeScript (strict)                                                     |
-| Build and dev   | Vite; pages and heavy libraries are lazy-loaded                                    |
-| Remote data     | TanStack Query: cache, retries, cancellation, periodic refresh, stale-data display |
-| Styles          | CSS Modules, one file per component; design tokens in `src/styles/tokens.css`      |
-| Charts, map, QR | Recharts, Leaflet, uqr                                                             |
-| Quality         | Vitest + Testing Library, oxlint, Prettier, knip, `scripts/check-docs.mjs`         |
+| Besoin                     | Choix                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Interface                  | React 19 + TypeScript (mode strict)                                                                                 |
+| Build et développement     | Vite ; les pages et les bibliothèques lourdes sont chargées à la demande                                            |
+| Données distantes          | TanStack Query : cache, nouvelles tentatives, annulation, actualisation périodique, affichage des données anciennes |
+| Styles                     | CSS Modules, un fichier par composant ; tokens de design dans `src/styles/tokens.css`                               |
+| Graphiques, carte, QR code | Recharts, Leaflet, uqr                                                                                              |
+| Qualité                    | Vitest + Testing Library, oxlint, Prettier, knip, `scripts/check-docs.mjs`                                          |
 
-## Folder structure
+## Organisation des dossiers
 
 ```
 public/
-  kiosk.config.json         Company configuration (validated at runtime)
-  THIRD_PARTY_NOTICES.txt   Licences of shipped libraries (generated at build)
+  kiosk.config.json         Configuration de l'entreprise (validée à l'exécution)
+  THIRD_PARTY_NOTICES.txt   Licences des bibliothèques livrées (générées au build)
 scripts/
-  build-france-map.mjs      Generates src/data/franceRegions.ts (npm run build:map)
-  generate-notices.mjs      Generates THIRD_PARTY_NOTICES.txt (run by npm run build)
-  check-docs.mjs            Fails if a named function has no JSDoc (npm run lint:docs)
+  build-france-map.mjs      Génère src/data/franceRegions.ts (npm run build:map)
+  generate-notices.mjs      Génère THIRD_PARTY_NOTICES.txt (lancé par npm run build)
+  check-docs.mjs            Échoue si une fonction nommée n'a pas de JSDoc (npm run lint:docs)
 src/
-  main.tsx                  Entry point: query client, layout watcher, global styles
-  App.tsx                   Shell: top bar, current page, bottom navigation, dialogs
-  api/                      One module per remote service + http.ts (timeout, errors, demo mode)
-  lib/                      Pure business logic, no React: travel, eco, clothing, energy, calendar…
-  hooks/                    React hooks: queries, session, rotation, kiosk inputs, night mode…
-  pages/                    The eight pages, each with its CSS module and named grid areas
-  components/               Reusable UI components, each with its CSS module
-  styles/                   tokens.css (design tokens), base.css, leaflet.css, shared.module.css
-  legal/                    Credits shown in the app (checked against package.json by a test)
-  demo/                     Demo-mode store (simulated slowness, errors, disconnection)
-  data/                     Generated region contours
-  assets/icons/             Custom SVG icons
-docs/                       User, operator, legal and technical documentation
+  main.tsx                  Point d'entrée : client de requêtes, détection de la disposition, styles globaux
+  App.tsx                   Structure : barre du haut, page courante, navigation du bas, fenêtres
+  api/                      Un module par service distant + http.ts (délai maximal, erreurs, mode démo)
+  lib/                      Logique métier pure, sans React : trajets, écologie, tenue, électricité, calendrier…
+  hooks/                    Hooks React : requêtes, session, défilement, interactions borne, mode nuit…
+  pages/                    Les huit pages, chacune avec son CSS Module et ses zones de grille nommées
+  components/               Composants d'interface réutilisables, chacun avec son CSS Module
+  styles/                   tokens.css (tokens de design), base.css, leaflet.css, shared.module.css
+  legal/                    Crédits affichés dans l'application (comparés à package.json par un test)
+  demo/                     État du mode démo (lenteur, erreurs, coupure réseau simulées)
+  data/                     Contours des régions, générés
+  assets/icons/             Icônes SVG sur mesure
+docs/                       Documentation utilisateur, installation, juridique et technique
 ```
 
-## Layers
+## Couches
 
-Dependencies only go downwards: a lower layer never imports a higher one.
+Les dépendances vont uniquement vers le bas : une couche n'importe jamais une couche supérieure.
 
 ```mermaid
 flowchart TD
@@ -57,91 +57,91 @@ flowchart TD
   Components --> Lib
 ```
 
-- **`lib/`** holds every rule of the product (travel scoring, CO₂, clothing, pollen, energy advice, calendar, configuration parsing). Pure functions, fully unit-tested, no React, no network.
-- **`api/`** turns raw API responses into application types (`temperature_2m` → `temperature`, French RTE fields → English keys). Components never call `fetch`.
-- **`hooks/queries.ts`** declares every query once (`forecastQuery`, `airQualityQuery`…). Two components asking for the same data share one request and one cache entry.
+- **`lib/`** contient toutes les règles du produit (classement des trajets, CO₂, tenue, pollen, conseils sur l'électricité, calendrier, lecture de la configuration). Fonctions pures, entièrement testées, sans React ni réseau.
+- **`api/`** convertit les réponses brutes des API en types de l'application (`temperature_2m` → `temperature`, champs RTE en français → clés en anglais). Les composants n'appellent jamais `fetch`.
+- **`hooks/queries.ts`** déclare chaque requête une seule fois (`forecastQuery`, `airQualityQuery`…). Deux composants qui demandent les mêmes données partagent une seule requête et une seule entrée de cache.
 
-## Runtime behaviour
+## Fonctionnement à l'exécution
 
 ```mermaid
 sequenceDiagram
-  participant V as Visitor
+  participant V as Visiteur
   participant K as useKiosk
   participant R as useRotation
   participant S as useSession
-  V->>K: touches the screen
+  V->>K: touche l'écran
   K->>R: notifyInteraction()
-  R-->>K: paused
-  V->>S: changes city, types an address
-  Note over R: 30 s without interaction
+  R-->>K: en pause
+  V->>S: change de ville, saisit une adresse
+  Note over R: 30 s sans interaction
   R->>K: onIdle()
   K->>S: reset()
-  Note over S: back to kiosk.config.json defaults
+  Note over S: retour aux valeurs de kiosk.config.json
 ```
 
-- **Rotation** (`hooks/useRotation.ts`): pages change every `?duration=` seconds (20 by default). Any interaction pauses the cycle; it resumes after 30 s of inactivity, then `onIdle` erases the visitor session.
-- **Session** (`hooks/useSession.ts`): visitor changes (city, compared cities, units, trip, priority) are kept in memory on top of the configured defaults. Nothing is ever stored in the browser (GDPR by design).
-- **Configuration** (`lib/kioskConfig.ts`): `kiosk.config.json` is fetched and reread every 10 minutes, then validated field by field; invalid values fall back to defaults.
-- **Stale data**: `components/QueryContent.tsx` always prefers data, even old, over an error; `components/Freshness.tsx` shows its age or "Non actualisé".
-- **Layout**: `lib/layout.ts` sets `html[data-layout="kiosk"]` on wide landscape screens. CSS then scales the root font with the viewport and switches pages to their named grid areas; otherwise sections stack.
-- **Night mode**: between sunset and sunrise of the displayed city (`lib/night.ts`), a veil dims the screen and rotation slows down.
-- **Demo mode** (`demo/demoStore.ts`): every request goes through `api/http.ts`, which can add delay, fail or simulate a disconnection.
+- **Défilement** (`hooks/useRotation.ts`) : les pages changent toutes les `?duration=` secondes (20 par défaut). Toute interaction met le cycle en pause ; il reprend après 30 s d'inactivité, puis `onIdle` efface la session du visiteur.
+- **Session** (`hooks/useSession.ts`) : les changements du visiteur (ville, villes comparées, unités, trajet, priorité) sont gardés en mémoire par-dessus les valeurs configurées. Rien n'est jamais conservé dans le navigateur (RGPD dès la conception).
+- **Configuration** (`lib/kioskConfig.ts`) : `kiosk.config.json` est téléchargé puis relu toutes les 10 minutes, et validé champ par champ ; une valeur invalide est remplacée par la valeur par défaut.
+- **Données anciennes** : `components/QueryContent.tsx` préfère toujours des données, même anciennes, à une erreur ; `components/Freshness.tsx` affiche leur âge ou « Non actualisé ».
+- **Disposition** : `lib/layout.ts` pose `html[data-layout="kiosk"]` sur les grands écrans en paysage. Le CSS adapte alors la taille de police de base à l'écran et place les pages dans leurs zones de grille nommées ; sinon, les sections s'empilent.
+- **Mode nuit** : entre le coucher et le lever du soleil dans la ville affichée (`lib/night.ts`), un voile assombrit l'écran et le défilement ralentit.
+- **Mode démo** (`demo/demoStore.ts`) : chaque requête passe par `api/http.ts`, qui peut ajouter un délai, échouer ou simuler une coupure réseau.
 
-## Data sources
+## Sources de données
 
-| Module              | Service                                                          | Refresh              |
-| ------------------- | ---------------------------------------------------------------- | -------------------- |
-| `api/forecast.ts`   | Open-Meteo forecast (incl. 15-minute rain)                       | 15 min               |
-| `api/airQuality.ts` | Open-Meteo air quality and pollen                                | 30 min               |
-| `api/geocoding.ts`  | Open-Meteo geocoding                                             | on search            |
-| `api/addresses.ts`  | API Adresse (France)                                             | on search            |
-| `api/routing.ts`    | OSRM, FOSSGIS servers                                            | on trip change       |
-| `api/citybikes.ts`  | CityBikes                                                        | stations every 2 min |
-| `api/energy.ts`     | RTE éCO2mix (ODRÉ)                                               | 15 min               |
-| `api/news.ts`       | franceinfo RSS (titles only)                                     | 10 min               |
-| `api/markets.ts`    | Frankfurter (ECB), CoinGecko                                     | 1 h, 5 min           |
-| `api/agenda.ts`     | kiosk.config.json, calendrier.api.gouv.fr, Ministry of Education | 10 min, daily        |
+| Module              | Service                                                        | Actualisation                 |
+| ------------------- | -------------------------------------------------------------- | ----------------------------- |
+| `api/forecast.ts`   | Prévisions Open-Meteo (dont la pluie au quart d'heure)         | 15 min                        |
+| `api/airQuality.ts` | Qualité de l'air et pollen Open-Meteo                          | 30 min                        |
+| `api/geocoding.ts`  | Géocodage Open-Meteo                                           | à chaque recherche            |
+| `api/addresses.ts`  | API Adresse (France)                                           | à chaque recherche            |
+| `api/routing.ts`    | OSRM, serveurs FOSSGIS                                         | à chaque changement de trajet |
+| `api/citybikes.ts`  | CityBikes                                                      | stations toutes les 2 min     |
+| `api/energy.ts`     | RTE éCO2mix (ODRÉ)                                             | 15 min                        |
+| `api/news.ts`       | Flux RSS franceinfo (titres uniquement)                        | 10 min                        |
+| `api/markets.ts`    | Frankfurter (BCE), CoinGecko                                   | 1 h, 5 min                    |
+| `api/agenda.ts`     | kiosk.config.json, calendrier.api.gouv.fr, Éducation nationale | 10 min, une fois par jour     |
 
-All are free and keyless. Their terms are listed in [CREDITS.md](../CREDITS.md) and [LEGAL.md](LEGAL.md).
+Toutes sont gratuites et sans clé. Leurs conditions d'utilisation figurent dans [CREDITS.md](../CREDITS.md) et [LEGAL.md](LEGAL.md).
 
-## Styling
+## Styles
 
-- Design tokens live in `src/styles/tokens.css`; nothing else contains a colour.
-- Each component has `Component.module.css`, organised in commented sections, building on `styles/shared.module.css` through `composes`.
-- Variants are expressed with data attributes (`data-level="good"`, `data-mode="bike"`) mapped to tokens in CSS.
-- The only bridge from TypeScript to CSS is `cssVars()` (`lib/style.ts`), for dynamic numbers such as a bar width.
-- Charts and the map need plain colour strings: they read tokens with `readToken()` (`lib/theme.ts`).
+- Les tokens de design se trouvent dans `src/styles/tokens.css` ; aucun autre fichier ne contient de couleur.
+- Chaque composant a son `Composant.module.css`, organisé en sections commentées, qui s'appuie sur `styles/shared.module.css` grâce à `composes`.
+- Les variantes passent par des attributs `data-` (`data-level="good"`, `data-mode="bike"`) associés à des tokens dans le CSS.
+- Le seul pont entre TypeScript et CSS est `cssVars()` (`lib/style.ts`), pour les nombres dynamiques comme la largeur d'une barre.
+- Les graphiques et la carte ont besoin de couleurs sous forme de texte : ils lisent les tokens avec `readToken()` (`lib/theme.ts`).
 
-## How to…
+## Comment…
 
-**Add a page**
+**Ajouter une page**
 
-1. Create `src/pages/MyPage.tsx` and `MyPage.module.css` (stacked `grid-template-areas`, and kiosk areas under `:global([data-layout='kiosk'])`).
-2. Add its id to `DEFAULT_PAGE_ORDER` in `lib/kioskConfig.ts`.
-3. Register it in `pages/registry.ts` (label, icon, lazy import) and in `PAGE_RENDERERS` in `App.tsx`.
-4. Add a glow colour token and its `data-page` rule in `App.module.css`.
+1. Créer `src/pages/MaPage.tsx` et `MaPage.module.css` (`grid-template-areas` empilées, et zones de la borne sous `:global([data-layout='kiosk'])`).
+2. Ajouter son identifiant à `DEFAULT_PAGE_ORDER` dans `lib/kioskConfig.ts`.
+3. L'enregistrer dans `pages/registry.ts` (libellé, icône, import à la demande) et dans `PAGE_RENDERERS` dans `App.tsx`.
+4. Ajouter un token de couleur de halo et sa règle `data-page` dans `App.module.css`.
 
-**Add a data source**
+**Ajouter une source de données**
 
-1. Write `src/api/mySource.ts`: raw response type, conversion to an application type, `fetchJson` with the `signal`.
-2. Declare a hook in `hooks/queries.ts` with a refresh interval in `REFRESH_MS`.
-3. Credit it in `legal/credits.ts`, `CREDITS.md` and next to its data on screen if its licence requires it.
+1. Écrire `src/api/maSource.ts` : type de la réponse brute, conversion vers un type de l'application, `fetchJson` avec le `signal`.
+2. Déclarer un hook dans `hooks/queries.ts`, avec un intervalle d'actualisation dans `REFRESH_MS`.
+3. La créditer dans `legal/credits.ts`, dans `CREDITS.md` et à côté de ses données à l'écran si sa licence l'exige.
 
-## Quality gate
+## Contrôle qualité
 
-Every npm script is listed in the README (« Commandes disponibles »). `npm run check` runs, in order: Prettier, oxlint (including at most 40 lines per function and JSDoc consistency), the JSDoc presence check, knip (dead code), Vitest, and the production build. It must pass before any change is merged. GitHub Actions runs it on every push and pull request (`.github/workflows/ci.yml`) and, when `main` passes, publishes `dist/` on GitHub Pages.
+Toutes les commandes npm sont listées dans le README (« Commandes disponibles »). `npm run check` lance, dans l'ordre : Prettier, oxlint (dont 40 lignes au maximum par fonction et la cohérence de la JSDoc), la vérification de présence de la JSDoc, knip (code mort), Vitest et le build de production. Il doit passer avant d'intégrer toute modification. GitHub Actions le lance à chaque push et à chaque pull request (`.github/workflows/ci.yml`) et, quand `main` passe, publie `dist/` sur GitHub Pages.
 
-| Area           | What the tests cover                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| Business rules | Travel scoring and priorities, bike-share planning, CO₂, clothing, pollen, energy, calendar            |
-| Robustness     | HTTP errors and retries, demo mode, RSS parsing (unsafe links, no summaries), configuration validation |
-| Behaviour      | Page rotation and idle reset (simulated time), session reset (GDPR), city search with keyboard         |
-| Compliance     | Every dependency is credited; licence declared in `package.json`                                       |
+| Domaine       | Ce que couvrent les tests                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Règles métier | Classement des trajets et priorités, vélos en libre-service, CO₂, tenue, pollen, électricité, calendrier                              |
+| Robustesse    | Erreurs HTTP et nouvelles tentatives, mode démo, lecture du RSS (liens dangereux, pas de résumé), validation de la configuration      |
+| Comportement  | Défilement des pages et remise à zéro après inactivité (temps simulé), effacement de la session (RGPD), recherche de ville au clavier |
+| Conformité    | Chaque dépendance est créditée ; licence déclarée dans `package.json`                                                                 |
 
-## Known limitations
+## Limites connues
 
-- No public transport (no free, keyless, nationwide API).
-- Address search covers France only; the France map covers mainland regions only.
-- Driving times ignore traffic.
-- No stock index: no free, keyless source may legally be called from a browser.
-- Commercial deployment requires paid plans for some services (see [LEGAL.md](LEGAL.md#usage-commercial)).
+- Pas de transports en commun (aucune API gratuite, sans clé et nationale).
+- La recherche d'adresse couvre uniquement la France ; la carte de France couvre uniquement les régions métropolitaines.
+- Les temps en voiture ne tiennent pas compte du trafic.
+- Pas d'indice boursier : aucune source gratuite et sans clé ne peut légalement être appelée depuis un navigateur.
+- Un déploiement commercial impose des formules payantes pour certains services (voir [LEGAL.md](LEGAL.md#usage-commercial)).
