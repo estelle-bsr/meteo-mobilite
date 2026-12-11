@@ -7,7 +7,7 @@ export const AUTHOR = 'Estelle BOISSERIE'
 export const COPYRIGHT_YEAR = 2026
 export const LICENSE_NAME = 'PolyForm Noncommercial 1.0.0'
 export const LICENSE_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0'
-export const REPOSITORY_ISSUES = 'la page « Issues » du dépôt GitHub du projet'
+export const CONTACT_URL = 'https://fr.linkedin.com/in/estelle-boisserie'
 export const GITHUB_PAGES_HOST = 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis'
 
 export type Library = { name: string; license: string; url: string; usage: string; dev?: boolean }

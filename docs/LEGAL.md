@@ -7,7 +7,7 @@
 Conformément à la loi pour la confiance dans l'économie numérique (LCEN, art. 6-III) :
 
 - **Éditeur** : Estelle BOISSERIE, projet personnel non commercial.
-- **Contact** : par la page « Issues » du dépôt GitHub du projet.
+- **Contact** : [LinkedIn](https://fr.linkedin.com/in/estelle-boisserie).
 - **Hébergement de la démonstration** ([estelle-bsr.github.io/meteo-mobilite](https://estelle-bsr.github.io/meteo-mobilite/)) : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
 
 Ces informations sont aussi affichées dans l'application (bouton « Sources & licence »).

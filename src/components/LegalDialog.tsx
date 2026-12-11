@@ -2,13 +2,13 @@ import { ExternalLink } from 'lucide-react'
 import type { ReactNode } from 'react'
 import {
   AUTHOR,
+  CONTACT_URL,
   COPYRIGHT_YEAR,
   DATA_SOURCES,
   GITHUB_PAGES_HOST,
   LIBRARIES,
   LICENSE_NAME,
   LICENSE_URL,
-  REPOSITORY_ISSUES,
 } from '../legal/credits'
 import { SECOND_MS } from '../lib/time'
 import styles from './LegalDialog.module.css'
@@ -104,7 +104,8 @@ function LegalNoticeSection() {
     <Section title="Mentions légales">
       <ul className={styles.bullets}>
         <li>
-          Éditeur : {AUTHOR}, projet personnel non commercial. Contact : {REPOSITORY_ISSUES}.
+          Éditeur : {AUTHOR}, projet personnel non commercial. Contact :{' '}
+          <ExternalLinkText href={CONTACT_URL}>LinkedIn</ExternalLinkText>.
         </li>
         <li>Hébergement de la démonstration (GitHub Pages) : {GITHUB_PAGES_HOST}.</li>
         <li>
