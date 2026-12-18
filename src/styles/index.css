@@ -2,6 +2,7 @@
    Global stylesheet entry point (imported once, in main.tsx).
    ========================================================================== */
 
+@import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './leaflet.css';

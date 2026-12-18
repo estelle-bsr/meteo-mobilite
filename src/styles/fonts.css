@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Self-hosted fonts (SIL Open Font License 1.1, see src/assets/fonts).
+   Bundled with the application: no request to an external font service.
+   ========================================================================== */
+
+/* Body text: Inter, variable weight. */
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Headings and large figures: Outfit, variable weight. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fonts/Outfit-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

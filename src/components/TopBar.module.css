@@ -30,16 +30,8 @@
 
 /* --- Brand --------------------------------------------------------------- */
 .logo {
-  display: flex;
-  padding: var(--space-2);
-  border-radius: var(--radius-lg);
-  color: var(--color-text-strong);
-  background: linear-gradient(135deg, var(--color-brand-start), var(--color-brand-end));
-}
-
-.logo svg {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .appName {

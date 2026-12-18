@@ -1,7 +1,8 @@
 /**
  * Writes public/THIRD_PARTY_NOTICES.txt: the licence text of every package shipped in the
  * application (production dependencies, including indirect ones). MIT, ISC and BSD licences
- * require this notice to accompany every distributed copy. Run automatically by `npm run build`.
+ * require this notice to accompany every distributed copy. The bundled fonts (src/assets/fonts, SIL Open
+ * Font License) are added too. Run automatically by `npm run build`.
  * Usage: node scripts/generate-notices.mjs
  */
 import { execFileSync } from 'node:child_process'
@@ -11,6 +12,8 @@ import { join } from 'node:path'
 const OUTPUT = 'public/THIRD_PARTY_NOTICES.txt'
 const LICENSE_FILE = /^(licen[cs]e|copying|notice)(\.(md|txt))?$/i
 const SEPARATOR = '='.repeat(78)
+const FONTS_DIR = 'src/assets/fonts'
+const FONT_LICENSE = /^(.+)-OFL\.txt$/
 
 /**
  * Lists the folders of the production dependencies (direct and indirect).
@@ -37,17 +40,31 @@ function noticeOf(dir) {
   return { id: `${manifest.name}@${manifest.version}`, license: manifest.license ?? 'inconnue', text }
 }
 
-const notices = productionPackages()
-  .map(noticeOf)
-  .filter(Boolean)
-  .sort((a, b) => a.id.localeCompare(b.id))
+/**
+ * Reads the licences of the fonts bundled in the application.
+ * @returns One notice entry per font family.
+ */
+function fontNotices() {
+  return readdirSync(FONTS_DIR)
+    .map((file) => FONT_LICENSE.exec(file))
+    .filter(Boolean)
+    .map(([file, family]) => ({
+      id: `Police ${family}`,
+      license: 'OFL-1.1',
+      text: readFileSync(join(FONTS_DIR, file), 'utf8').trim(),
+    }))
+}
+
+const notices = [...productionPackages().map(noticeOf).filter(Boolean), ...fontNotices()].sort((a, b) =>
+  a.id.localeCompare(b.id),
+)
 const header = [
   'Avis de licences tierces — Météo & Mobilité',
-  "Bibliothèques open source intégrées à l'application, avec le texte de leur licence.",
-  `${notices.length} paquets. Fichier généré par scripts/generate-notices.mjs : ne pas modifier à la main.`,
+  "Bibliothèques et polices open source intégrées à l'application, avec le texte de leur licence.",
+  `${notices.length} paquets et polices. Fichier généré par scripts/generate-notices.mjs : ne pas modifier à la main.`,
 ].join('\n')
 const body = notices
   .map((notice) => `${SEPARATOR}\n${notice.id} — ${notice.license}\n${SEPARATOR}\n\n${notice.text}\n`)
   .join('\n')
 writeFileSync(OUTPUT, `${header}\n\n${body}`)
-console.log(`${OUTPUT} : ${notices.length} paquets.`)
+console.log(`${OUTPUT} : ${notices.length} paquets et polices.`)

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Brand mark (Logo.tsx): plum to raspberry tile, champagne gold sun and route.
+   ========================================================================== */
+
+.gradientStart {
+  stop-color: var(--color-brand-start);
+}
+
+.gradientEnd {
+  stop-color: var(--color-brand-end);
+}
+
+.sun {
+  fill: var(--color-highlight);
+}
+
+.cloud {
+  fill: var(--color-on-accent);
+}
+
+.route {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 5.5;
+}

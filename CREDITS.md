@@ -43,6 +43,15 @@ Repères chiffrés : 218 g de CO₂/km pour une voiture thermique (ADEME) ; budg
 
 Les bibliothèques de développement ne sont pas incluses dans l'application publiée.
 
+## Polices
+
+| Police                                             | Licence | Utilisation               |
+| -------------------------------------------------- | ------- | ------------------------- |
+| [Inter](https://rsms.me/inter)                     | OFL-1.1 | Texte courant             |
+| [Outfit](https://github.com/Outfitio/Outfit-Fonts) | OFL-1.1 | Titres et grands chiffres |
+
+Elles sont hébergées avec l'application (aucun service de polices externe) ; le texte de leur licence est dans [`src/assets/fonts`](src/assets/fonts).
+
 ## Marques
 
 Google Maps, Waze, OpenStreetMap, franceinfo et les autres noms cités sont des marques de leurs propriétaires respectifs. L'application propose uniquement des liens vers leurs services et n'est affiliée à aucun d'entre eux.

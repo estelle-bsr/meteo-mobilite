@@ -1,9 +1,10 @@
-import { ChevronDown, CloudSun, MapPin, Moon, WifiOff } from 'lucide-react'
+import { ChevronDown, MapPin, Moon, WifiOff } from 'lucide-react'
 import { useClock } from '../hooks/useClock'
 import { useOnlineStatus } from '../hooks/useOnlineStatus'
 import { countryFlag, formatClock, formatLongDate } from '../lib/format'
 import type { UnitSystem } from '../lib/units'
 import type { City } from '../types'
+import { Logo } from './Logo'
 import { Ticker } from './Ticker'
 import styles from './TopBar.module.css'
 import { UnitToggle } from './UnitToggle'
@@ -26,9 +27,7 @@ type Props = {
 function Brand({ city, onChangeCity }: Pick<Props, 'city' | 'onChangeCity'>) {
   return (
     <div className={styles.brand}>
-      <span className={styles.logo}>
-        <CloudSun aria-hidden />
-      </span>
+      <Logo className={styles.logo} />
       <div>
         <p className={styles.appName}>Météo &amp; Mobilité</p>
         <button type="button" onClick={onChangeCity} className={styles.cityButton} title="Changer de ville">

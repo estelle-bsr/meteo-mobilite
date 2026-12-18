@@ -48,7 +48,7 @@ Les sources publiques françaises (API Adresse, RTE éCO2mix, jours fériés, ca
 | Ce que saisit un visiteur            | Ville et adresses, envoyées uniquement au service de recherche ou d'itinéraire concerné, gardées **en mémoire** puis **effacées après 30 secondes d'inactivité**                                                              |
 | Adresse IP                           | Comme pour toute page web, les services de données contactés reçoivent l'adresse IP de l'appareil ; ils la traitent selon leur propre politique                                                                               |
 | Hébergement de la démo               | GitHub Pages enregistre l'adresse IP des visiteurs pour la sécurité du service, selon la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement) |
-| Polices de caractères                | Police du système : aucune requête vers un service de polices externe                                                                                                                                                         |
+| Polices de caractères                | Inter et Outfit, hébergées avec l'application : aucune requête vers un service de polices externe                                                                                                                             |
 | Liens et QR codes                    | Ils ouvrent des services tiers (Google Maps, franceinfo…), soumis à leurs propres règles                                                                                                                                      |
 
 L'éditeur ne détenant aucune donnée, il n'y a rien à consulter, rectifier ou supprimer chez lui. Toute personne peut adresser une réclamation à la [CNIL](https://www.cnil.fr). Une entreprise qui installe la borne devient responsable de son propre déploiement (réseau, journalisation du serveur, affichage dans ses locaux).
@@ -56,6 +56,7 @@ L'éditeur ne détenant aucune donnée, il n'y a rien à consulter, rectifier ou
 ## Propriété intellectuelle des contenus tiers
 
 - **Bibliothèques** : toutes sous licences permissives (MIT, ISC, BSD, Apache 2.0). Leur texte de licence est reproduit dans [`THIRD_PARTY_NOTICES.txt`](../public/THIRD_PARTY_NOTICES.txt), généré à chaque build et publié avec l'application.
+- **Polices** : Inter et Outfit, sous [SIL Open Font License 1.1](https://openfontlicense.org), embarquées dans l'application. Leur licence est jointe dans [`src/assets/fonts`](../src/assets/fonts) et reproduite dans `THIRD_PARTY_NOTICES.txt`.
 - **Données** : chaque source est citée avec ses conditions dans [CREDITS.md](../CREDITS.md) et dans l'application. Les sources qui l'exigent (Open-Meteo, OpenStreetMap, CoinGecko, RTE) sont aussi citées directement à l'écran, à côté de leurs données.
 - **Presse** : seuls les **titres** des articles franceinfo sont affichés, avec un lien vers l'article d'origine. Les résumés et les photos ne sont pas repris, car ils relèvent du droit voisin des éditeurs de presse (Code de la propriété intellectuelle, art. L218-2).
 - **Marques** : Google Maps, Waze, OpenStreetMap, franceinfo et les autres noms cités appartiennent à leurs propriétaires. L'application propose seulement des liens et n'est affiliée à aucun d'eux.

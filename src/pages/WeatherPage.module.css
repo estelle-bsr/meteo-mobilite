@@ -77,6 +77,7 @@
 
 .temperature {
   font-size: var(--font-size-display);
+  font-family: var(--font-family-heading);
   font-weight: var(--font-weight-light);
   line-height: 1;
   letter-spacing: -0.04em;
