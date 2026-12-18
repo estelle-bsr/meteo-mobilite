@@ -2,6 +2,7 @@
    "Rain within the hour": sentence and quarter-hour bars.
    ========================================================================== */
 
+/* --- Layout -------------------------------------------------------------- */
 .root {
   composes: sunken from '../styles/shared.module.css';
   background: color-mix(in srgb, var(--color-night-veil) 15%, transparent);
@@ -15,6 +16,7 @@
   color: var(--color-text-strong);
 }
 
+/* --- Rain bars ----------------------------------------------------------- */
 .bars {
   display: flex;
   align-items: flex-end;
@@ -36,6 +38,7 @@
   background: var(--color-rain-soft);
 }
 
+/* --- Time scale ---------------------------------------------------------- */
 .scale {
   display: flex;
   justify-content: space-between;

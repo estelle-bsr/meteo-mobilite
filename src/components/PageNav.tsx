@@ -119,14 +119,14 @@ export function PageNav({
   return (
     <nav aria-label="Pages" className={styles.nav}>
       <ul className={styles.tabs}>
-        {pages.map((page, i) => (
+        {pages.map((page, pageIndex) => (
           <Tab
             key={page.id}
             page={page}
-            active={i === index}
+            active={pageIndex === index}
             paused={paused}
             intervalMs={intervalMs}
-            onSelect={() => onSelect(i)}
+            onSelect={() => onSelect(pageIndex)}
           />
         ))}
       </ul>

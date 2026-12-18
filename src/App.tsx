@@ -18,26 +18,26 @@ type Kiosk = ReturnType<typeof useKiosk>
 
 /** How each page is rendered from the kiosk state. */
 const PAGE_RENDERERS: Record<PageId, (kiosk: Kiosk) => ReactNode> = {
-  weather: (k) => <WeatherPage city={k.session.session.city} />,
-  outfit: (k) => <OutfitPage city={k.session.session.city} />,
-  trip: (k) => (
+  weather: (kiosk) => <WeatherPage city={kiosk.session.session.city} />,
+  outfit: (kiosk) => <OutfitPage city={kiosk.session.session.city} />,
+  trip: (kiosk) => (
     <TripPage
-      trip={k.session.session.trip}
-      priority={k.session.session.priority}
-      onPriority={(priority) => k.session.update({ priority })}
-      onEdit={() => k.setDialog('trip')}
+      trip={kiosk.session.session.trip}
+      priority={kiosk.session.session.priority}
+      onPriority={(priority) => kiosk.session.update({ priority })}
+      onEdit={() => kiosk.setDialog('trip')}
     />
   ),
   energy: () => <EnergyPage />,
-  info: (k) => <InfoPage config={k.config} homeTimeZone={k.timeZone} />,
-  compare: (k) => (
+  info: (kiosk) => <InfoPage config={kiosk.config} homeTimeZone={kiosk.timeZone} />,
+  compare: (kiosk) => (
     <ComparePage
-      cities={k.session.session.comparedCities}
-      homeCityId={k.session.session.city.id}
-      onShowCity={k.showCity}
-      onManage={() => k.setDialog('compare')}
-      onAdd={k.session.addCompared}
-      onRemove={k.session.removeCompared}
+      cities={kiosk.session.session.comparedCities}
+      homeCityId={kiosk.session.session.city.id}
+      onShowCity={kiosk.showCity}
+      onManage={() => kiosk.setDialog('compare')}
+      onAdd={kiosk.session.addCompared}
+      onRemove={kiosk.session.removeCompared}
     />
   ),
   news: () => <NewsPage />,

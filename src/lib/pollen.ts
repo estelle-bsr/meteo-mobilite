@@ -65,7 +65,10 @@ export function summarizePollen(peaks: Record<PollenSpecies, number>): PollenSum
   const species = (Object.keys(peaks) as PollenSpecies[])
     .map((id) => ({ species: id, label: POLLEN_LABELS[id], value: peaks[id], level: pollenLevel(id, peaks[id]) }))
     .filter((item) => item.level !== 'none')
-    .sort((a, b) => LEVEL_ORDER.indexOf(b.level) - LEVEL_ORDER.indexOf(a.level) || b.value - a.value)
+    .sort(
+      (first, second) =>
+        LEVEL_ORDER.indexOf(second.level) - LEVEL_ORDER.indexOf(first.level) || second.value - first.value,
+    )
 
   return { level: species[0]?.level ?? 'none', species }
 }

@@ -62,7 +62,7 @@ function productionMix(point: GridPoint): Pick<GridSummary, 'mix' | 'lowCarbonSh
     share: point.production[source] / total,
   }))
     .filter((item) => item.mw > 0)
-    .sort((a, b) => b.mw - a.mw)
+    .sort((first, second) => second.mw - first.mw)
   const lowCarbonShare = mix
     .filter((item) => SOURCE_INFO[item.source].lowCarbon)
     .reduce((sum, item) => sum + item.share, 0)
@@ -77,7 +77,7 @@ function productionMix(point: GridPoint): Pick<GridSummary, 'mix' | 'lowCarbonSh
 export function summarizeGrid(points: GridPoint[]): GridSummary | null {
   if (points.length === 0) return null
   const current = points[points.length - 1]
-  const byCo2 = [...points].sort((a, b) => a.co2PerKwh - b.co2PerKwh)
+  const byCo2 = [...points].sort((first, second) => first.co2PerKwh - second.co2PerKwh)
   const rank = byCo2.filter((point) => point.co2PerKwh < current.co2PerKwh).length / points.length
   const advice: Advice = rank <= LOW_THIRD ? 'good' : rank >= HIGH_THIRD ? 'avoid' : 'neutral'
   return {

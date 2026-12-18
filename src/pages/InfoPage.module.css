@@ -33,7 +33,7 @@
   composes: fill from '../styles/shared.module.css';
 }
 
-/* --- Welcome and announcements ------------------------------------------ */
+/* --- Welcome and announcements ------------------------------------------- */
 .welcome {
   composes: gradientCard from '../styles/shared.module.css';
   grid-area: welcome;

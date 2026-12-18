@@ -33,11 +33,12 @@ src/
   hooks/                    Hooks React : requêtes, session, défilement, interactions borne, mode nuit…
   pages/                    Les huit pages, chacune avec son CSS Module et ses zones de grille nommées
   components/               Composants d'interface réutilisables, chacun avec son CSS Module
-  styles/                   tokens.css (tokens de design), base.css, leaflet.css, shared.module.css
+  styles/                   tokens.css (tokens de design), fonts.css, base.css, leaflet.css, shared.module.css
   legal/                    Crédits affichés dans l'application (comparés à package.json par un test)
   demo/                     État du mode démo (lenteur, erreurs, coupure réseau simulées)
   data/                     Contours des régions, générés
   assets/icons/             Icônes SVG sur mesure
+  assets/fonts/             Polices Inter et Outfit (WOFF2) et leur licence OFL
 docs/                       Documentation utilisateur, installation, juridique et technique
 ```
 
@@ -106,7 +107,7 @@ Toutes sont gratuites et sans clé. Leurs conditions d'utilisation figurent dans
 
 ## Styles
 
-- Les tokens de design se trouvent dans `src/styles/tokens.css` ; aucun autre fichier ne contient de couleur.
+- Les tokens de design se trouvent dans `src/styles/tokens.css` ; aucun autre fichier ne contient de couleur, sauf `public/favicon.svg`, qui doit rester autonome pour le navigateur.
 - Chaque composant a son `Composant.module.css`, organisé en sections commentées, qui s'appuie sur `styles/shared.module.css` grâce à `composes`.
 - Les variantes passent par des attributs `data-` (`data-level="good"`, `data-mode="bike"`) associés à des tokens dans le CSS.
 - Le seul pont entre TypeScript et CSS est `cssVars()` (`lib/style.ts`), pour les nombres dynamiques comme la largeur d'une barre.

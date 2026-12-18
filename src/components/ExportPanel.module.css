@@ -2,6 +2,7 @@
    Export panel: QR code and navigation app links.
    ========================================================================== */
 
+/* --- Layout -------------------------------------------------------------- */
 .panel {
   flex-shrink: 0;
 }
@@ -12,11 +13,13 @@
   gap: var(--space-4);
 }
 
+/* --- QR code ------------------------------------------------------------- */
 .qr {
   width: 6.5rem;
   height: 6.5rem;
 }
 
+/* --- Texts and links ----------------------------------------------------- */
 .texts {
   display: grid;
   gap: var(--space-2);
@@ -44,6 +47,7 @@
   font-size: var(--font-size-xs);
 }
 
+/* --- Accessibility ------------------------------------------------------- */
 .visuallyHidden {
   composes: visuallyHidden from '../styles/shared.module.css';
 }

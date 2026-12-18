@@ -47,7 +47,7 @@ function createMap(container: HTMLDivElement) {
  */
 function draw(map: L.Map, layer: L.LayerGroup, paths: MapPath[], markers: MapMarker[]) {
   layer.clearLayers()
-  for (const path of [...paths].sort((a, b) => Number(a.highlighted) - Number(b.highlighted))) {
+  for (const path of [...paths].sort((first, second) => Number(first.highlighted) - Number(second.highlighted))) {
     const color = readToken(path.highlighted ? path.colorToken : '--color-route-inactive')
     const style = path.highlighted
       ? { weight: ROUTE.highlightedWeight, opacity: ROUTE.highlightedOpacity }

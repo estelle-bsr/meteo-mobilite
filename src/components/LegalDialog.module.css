@@ -2,6 +2,7 @@
    Legal dialog: licence, privacy, legal notice, sources and libraries.
    ========================================================================== */
 
+/* --- Layout -------------------------------------------------------------- */
 .content {
   display: grid;
   gap: var(--space-6);
@@ -12,6 +13,7 @@
   color: var(--color-text-secondary);
 }
 
+/* --- Texts --------------------------------------------------------------- */
 .heading {
   margin-bottom: var(--space-2);
   font-size: var(--font-size-md);
@@ -42,6 +44,7 @@
   color: var(--color-text-subtle);
 }
 
+/* --- Links --------------------------------------------------------------- */
 .link {
   display: inline-flex;
   align-items: center;
@@ -53,6 +56,7 @@
   color: var(--color-accent);
 }
 
+/* --- Licence table ------------------------------------------------------- */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -71,6 +75,7 @@
   border-top: 1px solid var(--color-border);
 }
 
+/* --- Accessibility ------------------------------------------------------- */
 .visuallyHidden {
   composes: visuallyHidden from '../styles/shared.module.css';
 }

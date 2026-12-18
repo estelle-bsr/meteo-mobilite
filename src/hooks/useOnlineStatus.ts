@@ -21,6 +21,6 @@ function subscribe(callback: () => void): () => void {
  */
 export function useOnlineStatus(): boolean {
   const browserOnline = useSyncExternalStore(subscribe, () => navigator.onLine)
-  const demo = useDemoSettings() // hooks are always called, never after a condition
+  const demo = useDemoSettings()
   return browserOnline && !demo.offline
 }

@@ -13,15 +13,15 @@ function toRadians(degrees: number): number {
 
 /**
  * Computes the straight-line distance between two GPS points (haversine formula).
- * @param a First point.
- * @param b Second point.
+ * @param from First point.
+ * @param to Second point.
  * @returns Distance in kilometres.
  */
-export function distanceKm(a: Coordinates, b: Coordinates): number {
-  const dLat = toRadians(b.latitude - a.latitude)
-  const dLon = toRadians(b.longitude - a.longitude)
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRadians(a.latitude)) * Math.cos(toRadians(b.latitude)) * Math.sin(dLon / 2) ** 2
-  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h))
+export function distanceKm(from: Coordinates, to: Coordinates): number {
+  const deltaLatitude = toRadians(to.latitude - from.latitude)
+  const deltaLongitude = toRadians(to.longitude - from.longitude)
+  const haversine =
+    Math.sin(deltaLatitude / 2) ** 2 +
+    Math.cos(toRadians(from.latitude)) * Math.cos(toRadians(to.latitude)) * Math.sin(deltaLongitude / 2) ** 2
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(haversine))
 }

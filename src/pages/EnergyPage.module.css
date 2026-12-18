@@ -29,7 +29,7 @@
   composes: fill from '../styles/shared.module.css';
 }
 
-/* --- Intensity colours ---------------------------------------------------- */
+/* --- Intensity colours --------------------------------------------------- */
 .now[data-level='very-low'] {
   --level-color: var(--color-intensity-very-low);
 }

@@ -56,7 +56,7 @@ function nearestStation(stations: BikeStation[], point: Coordinates, accept: (st
   return stations
     .filter(accept)
     .map((station) => ({ ...station, distanceKm: distanceKm(point, station) }))
-    .sort((a, b) => a.distanceKm - b.distanceKm)[0]
+    .sort((first, second) => first.distanceKm - second.distanceKm)[0]
 }
 
 /**

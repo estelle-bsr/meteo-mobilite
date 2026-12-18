@@ -73,7 +73,11 @@ export function greenestOption<T extends AvailableOption>(options: T[]): T | nul
    * @returns Emissions in kg.
    */
   const emissions = (option: AvailableOption) => option.distanceKm * EMISSIONS_KG_PER_KM[option.mode]
-  return [...options].sort((a, b) => emissions(a) - emissions(b) || a.durationMin - b.durationMin)[0] ?? null
+  return (
+    [...options].sort(
+      (first, second) => emissions(first) - emissions(second) || first.durationMin - second.durationMin,
+    )[0] ?? null
+  )
 }
 
 /**

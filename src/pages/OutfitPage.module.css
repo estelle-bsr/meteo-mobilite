@@ -22,7 +22,7 @@
   composes: fill from '../styles/shared.module.css';
 }
 
-/* --- Band colours --------------------------------------------------------- */
+/* --- Band colours -------------------------------------------------------- */
 .page[data-band='freezing'] {
   --band-color: var(--color-band-freezing);
 }

@@ -13,10 +13,10 @@ export function Sparkline({ values, trend }: { values: number[]; trend: 'up' | '
   if (values.length < 2) return null
   const min = Math.min(...values)
   const range = Math.max(...values) - min || 1
-  const points = values.map((value, i) => {
-    const x = (i / (values.length - 1)) * VIEW_WIDTH
-    const y = VIEW_HEIGHT - VERTICAL_MARGIN - ((value - min) / range) * (VIEW_HEIGHT - 2 * VERTICAL_MARGIN)
-    return `${x},${y}`
+  const points = values.map((value, index) => {
+    const pointX = (index / (values.length - 1)) * VIEW_WIDTH
+    const pointY = VIEW_HEIGHT - VERTICAL_MARGIN - ((value - min) / range) * (VIEW_HEIGHT - 2 * VERTICAL_MARGIN)
+    return `${pointX},${pointY}`
   })
   return (
     <svg

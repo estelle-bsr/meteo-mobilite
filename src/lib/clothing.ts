@@ -142,59 +142,68 @@ function readConditions(hours: ClothingHour[]): Conditions {
 /**
  * Chooses the shoes.
  * @param band Temperature band.
- * @param c Conditions of the coming hours.
+ * @param conditions Conditions of the coming hours.
  * @returns A shoe recommendation.
  */
-function shoesFor(band: Band, c: Conditions): string {
-  if (c.wet || c.snowing) return 'Chaussures imperméables'
+function shoesFor(band: Band, conditions: Conditions): string {
+  if (conditions.wet || conditions.snowing) return 'Chaussures imperméables'
   if (band.id === 'freezing' || band.id === 'cold') return 'Chaussures fermées et chaudes'
   return band.id === 'hot' ? 'Sandales ou baskets aérées' : 'Baskets'
 }
 
 /**
  * Lists the weather accessories (rain, cold, wind).
- * @param c Conditions of the coming hours.
+ * @param conditions Conditions of the coming hours.
  * @returns Accessories to bring.
  */
-function weatherAccessories(c: Conditions): ClothingItem[] {
+function weatherAccessories(conditions: Conditions): ClothingItem[] {
   const items: ClothingItem[] = []
-  const stormy = c.maxWind > THRESHOLD.umbrellaMaxWind
-  if (c.wet && stormy)
+  const stormy = conditions.maxWind > THRESHOLD.umbrellaMaxWind
+  if (conditions.wet && stormy)
     items.push({ id: 'raincoat', label: 'Imperméable à capuche', detail: 'Trop de vent pour un parapluie' })
-  if (c.wet && !stormy) items.push({ id: 'umbrella', label: 'Parapluie', detail: `Pluie jusqu'à ${c.maxRain} %` })
-  if (c.minFeel < THRESHOLD.winterAccessoriesFeel) {
+  if (conditions.wet && !stormy)
+    items.push({ id: 'umbrella', label: 'Parapluie', detail: `Pluie jusqu'à ${conditions.maxRain} %` })
+  if (conditions.minFeel < THRESHOLD.winterAccessoriesFeel) {
     items.push({
       id: 'winter-accessories',
       label: 'Bonnet, gants et écharpe',
-      detail: `Ressenti jusqu'à ${Math.round(c.minFeel)}°`,
+      detail: `Ressenti jusqu'à ${Math.round(conditions.minFeel)}°`,
     })
-  } else if (c.minFeel < THRESHOLD.scarfFeel) {
+  } else if (conditions.minFeel < THRESHOLD.scarfFeel) {
     items.push({ id: 'scarf', label: 'Écharpe', detail: 'Pour les moments plus frais' })
   }
-  if (c.maxWind > THRESHOLD.windbreakerWind && !(c.wet && stormy)) {
-    items.push({ id: 'windbreaker', label: 'Coupe-vent', detail: `Rafales autour de ${Math.round(c.maxWind)} km/h` })
+  if (conditions.maxWind > THRESHOLD.windbreakerWind && !(conditions.wet && stormy)) {
+    items.push({
+      id: 'windbreaker',
+      label: 'Coupe-vent',
+      detail: `Rafales autour de ${Math.round(conditions.maxWind)} km/h`,
+    })
   }
   return items
 }
 
 /**
  * Lists the sun, heat and pollen accessories.
- * @param c Conditions of the coming hours.
+ * @param conditions Conditions of the coming hours.
  * @param uvIndexMax Highest UV index of the day.
  * @param pollen Pollen level and main species, if known.
  * @returns Accessories to bring.
  */
-function exposureAccessories(c: Conditions, uvIndexMax: number, pollen: ClothingInput['pollen']): ClothingItem[] {
+function exposureAccessories(
+  conditions: Conditions,
+  uvIndexMax: number,
+  pollen: ClothingInput['pollen'],
+): ClothingItem[] {
   const items: ClothingItem[] = []
-  if (c.sunny && uvIndexMax >= THRESHOLD.sunglassesUv) {
+  if (conditions.sunny && uvIndexMax >= THRESHOLD.sunglassesUv) {
     items.push({ id: 'sunglasses', label: 'Lunettes de soleil', detail: `Indice UV ${Math.round(uvIndexMax)}` })
   }
   if (uvIndexMax >= THRESHOLD.sunscreenUv) items.push({ id: 'sunscreen', label: 'Crème solaire', detail: 'UV élevés' })
-  if (c.maxFeel >= THRESHOLD.heatFeel) {
+  if (conditions.maxFeel >= THRESHOLD.heatFeel) {
     items.push({
       id: 'cap-water',
       label: "Casquette et gourde d'eau",
-      detail: `Jusqu'à ${Math.round(c.maxFeel)}° ressentis`,
+      detail: `Jusqu'à ${Math.round(conditions.maxFeel)}° ressentis`,
     })
   }
   if (pollen && (pollen.level === 'moderate' || pollen.level === 'high')) {
@@ -210,17 +219,17 @@ function exposureAccessories(c: Conditions, uvIndexMax: number, pollen: Clothing
 
 /**
  * Lists general tips (layers, snow, rain).
- * @param c Conditions of the coming hours.
+ * @param conditions Conditions of the coming hours.
  * @returns Tips to display.
  */
-function tipsFor(c: Conditions): string[] {
+function tipsFor(conditions: Conditions): string[] {
   const tips: string[] = []
-  const spread = c.maxFeel - c.minFeel
+  const spread = conditions.maxFeel - conditions.minFeel
   if (spread >= THRESHOLD.layersSpread) {
     tips.push(`Écart de ${Math.round(spread)}° dans les prochaines heures : misez sur des couches faciles à retirer.`)
   }
-  if (c.snowing) tips.push('Neige attendue : attention aux sols glissants.')
-  if (c.raining) tips.push('Il pleut déjà : gardez une tenue de rechange si vous êtes à vélo.')
+  if (conditions.snowing) tips.push('Neige attendue : attention aux sols glissants.')
+  if (conditions.raining) tips.push('Il pleut déjà : gardez une tenue de rechange si vous êtes à vélo.')
   return tips
 }
 
@@ -230,20 +239,20 @@ function tipsFor(c: Conditions): string[] {
  * @returns Temperature band, outfit, accessories and tips.
  */
 export function getClothingAdvice({ hours, uvIndexMax, pollen }: ClothingInput): ClothingAdvice {
-  const c = readConditions(hours)
-  const average = (c.minFeel + c.maxFeel) / 2
+  const conditions = readConditions(hours)
+  const average = (conditions.minFeel + conditions.maxFeel) / 2
   const band = BANDS.find((candidate) => average <= candidate.max) ?? BANDS[BANDS.length - 1]
   return {
     band: { id: band.id, label: band.label },
     headline: band.headline,
-    minFeel: c.minFeel,
-    maxFeel: c.maxFeel,
+    minFeel: conditions.minFeel,
+    maxFeel: conditions.maxFeel,
     essentials: [
       { id: 'top', label: band.top, detail: 'Haut' },
       { id: 'bottom', label: band.bottom, detail: 'Bas' },
-      { id: 'shoes', label: shoesFor(band, c), detail: 'Chaussures' },
+      { id: 'shoes', label: shoesFor(band, conditions), detail: 'Chaussures' },
     ],
-    accessories: [...weatherAccessories(c), ...exposureAccessories(c, uvIndexMax, pollen)],
-    tips: tipsFor(c),
+    accessories: [...weatherAccessories(conditions), ...exposureAccessories(conditions, uvIndexMax, pollen)],
+    tips: tipsFor(conditions),
   }
 }

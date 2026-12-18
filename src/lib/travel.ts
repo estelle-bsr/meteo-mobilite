@@ -183,9 +183,9 @@ export function buildOptions(routes: {
 }
 
 type ComfortRule = {
-  applies: (c: TripConditions) => boolean
+  applies: (conditions: TripConditions) => boolean
   penalty: number
-  reason: (c: TripConditions) => string
+  reason: (conditions: TripConditions) => string
   bikeOnly?: boolean
 }
 
@@ -199,32 +199,32 @@ const percent = (value: number) => `${value} %`
 /** Comfort penalties for active modes. Within a group, only the first matching rule applies. */
 const COMFORT_RULE_GROUPS: ComfortRule[][] = [
   [
-    { applies: (c) => c.weatherCode >= WMO.thunderstorm, penalty: 70, reason: () => 'Orage' },
-    { applies: (c) => c.weatherCode >= WMO.drizzle, penalty: 35, reason: () => 'Pluie en cours' },
+    { applies: (conditions) => conditions.weatherCode >= WMO.thunderstorm, penalty: 70, reason: () => 'Orage' },
+    { applies: (conditions) => conditions.weatherCode >= WMO.drizzle, penalty: 35, reason: () => 'Pluie en cours' },
     {
-      applies: (c) => c.precipitationProbability >= 60,
+      applies: (conditions) => conditions.precipitationProbability >= 60,
       penalty: 25,
-      reason: (c) => `Pluie probable (${percent(c.precipitationProbability)})`,
+      reason: (conditions) => `Pluie probable (${percent(conditions.precipitationProbability)})`,
     },
     {
-      applies: (c) => c.precipitationProbability >= 30,
+      applies: (conditions) => conditions.precipitationProbability >= 30,
       penalty: 10,
-      reason: (c) => `Risque d'averse (${percent(c.precipitationProbability)})`,
+      reason: (conditions) => `Risque d'averse (${percent(conditions.precipitationProbability)})`,
     },
   ],
   [
-    { applies: (c) => c.apparentTemperature < 0, penalty: 30, reason: () => 'Gel' },
-    { applies: (c) => c.apparentTemperature < 5, penalty: 20, reason: () => 'Froid' },
-    { applies: (c) => c.apparentTemperature > 30, penalty: 25, reason: () => 'Forte chaleur' },
-    { applies: (c) => c.apparentTemperature > 26, penalty: 10, reason: () => 'Chaleur' },
+    { applies: (conditions) => conditions.apparentTemperature < 0, penalty: 30, reason: () => 'Gel' },
+    { applies: (conditions) => conditions.apparentTemperature < 5, penalty: 20, reason: () => 'Froid' },
+    { applies: (conditions) => conditions.apparentTemperature > 30, penalty: 25, reason: () => 'Forte chaleur' },
+    { applies: (conditions) => conditions.apparentTemperature > 26, penalty: 10, reason: () => 'Chaleur' },
   ],
   [
-    { applies: (c) => c.windSpeed > 40, penalty: 30, reason: () => 'Vent fort', bikeOnly: true },
-    { applies: (c) => c.windSpeed > 25, penalty: 12, reason: () => 'Vent soutenu', bikeOnly: true },
+    { applies: (conditions) => conditions.windSpeed > 40, penalty: 30, reason: () => 'Vent fort', bikeOnly: true },
+    { applies: (conditions) => conditions.windSpeed > 25, penalty: 12, reason: () => 'Vent soutenu', bikeOnly: true },
   ],
   [
-    { applies: (c) => (c.europeanAqi ?? 0) > 80, penalty: 25, reason: () => 'Air pollué' },
-    { applies: (c) => (c.europeanAqi ?? 0) > 60, penalty: 12, reason: () => 'Air dégradé' },
+    { applies: (conditions) => (conditions.europeanAqi ?? 0) > 80, penalty: 25, reason: () => 'Air pollué' },
+    { applies: (conditions) => (conditions.europeanAqi ?? 0) > 60, penalty: 12, reason: () => 'Air dégradé' },
   ],
 ]
 
@@ -311,7 +311,7 @@ export function rateOptions(
   const fastest = Math.min(...available.map((option) => option.durationMin))
   return available
     .map((option) => rateOption(option, fastest, conditions, priority))
-    .sort((a, b) => b.score - a.score || a.durationMin - b.durationMin)
+    .sort((first, second) => second.score - first.score || first.durationMin - second.durationMin)
 }
 
 /**

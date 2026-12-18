@@ -107,7 +107,7 @@
   height: auto;
 }
 
-/* --- Mode colours --------------------------------------------------------- */
+/* --- Mode colours -------------------------------------------------------- */
 .modes [data-mode='walk'] {
   --mode-color: var(--color-mode-walk);
 }

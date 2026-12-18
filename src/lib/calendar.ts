@@ -31,12 +31,12 @@ export function parisDate(date: Date): string {
 
 /**
  * Counts the days between two calendar dates.
- * @param a First date, "YYYY-MM-DD".
- * @param b Second date, "YYYY-MM-DD".
- * @returns Number of days from a to b (negative if b is earlier).
+ * @param startDate First date, "YYYY-MM-DD".
+ * @param endDate Second date, "YYYY-MM-DD".
+ * @returns Number of days from startDate to endDate (negative if endDate is earlier).
  */
-export function daysBetween(a: string, b: string): number {
-  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS)
+export function daysBetween(startDate: string, endDate: string): number {
+  return Math.round((Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / DAY_MS)
 }
 
 /**
@@ -69,7 +69,7 @@ export function formatLongDay(isoDate: string): string {
 export function upcomingHolidays(all: Record<string, string>, today: string, count: number): Holiday[] {
   return Object.entries(all)
     .filter(([date]) => date >= today)
-    .sort(([a], [b]) => a.localeCompare(b))
+    .sort(([first], [second]) => first.localeCompare(second))
     .slice(0, count)
     .map(([date, name]) => {
       const weekday = new Date(`${date}T12:00:00Z`).getUTCDay()
@@ -100,5 +100,5 @@ export function schoolHolidays(records: SchoolHolidayRecord[], today: string, co
       daysUntil: Math.max(0, daysBetween(today, start)),
     })
   }
-  return [...periods.values()].sort((a, b) => a.start.localeCompare(b.start)).slice(0, count)
+  return [...periods.values()].sort((first, second) => first.start.localeCompare(second.start)).slice(0, count)
 }

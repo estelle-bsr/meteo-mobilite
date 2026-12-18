@@ -20,7 +20,7 @@ function best(rows: CompareRow[], score: (row: CompareRow) => number | null | un
     return value === null || value === undefined ? [] : [{ row, value }]
   })
   if (candidates.length < MIN_CANDIDATES) return null
-  return candidates.reduce((a, b) => (b.value > a.value ? b : a)).row.city.name
+  return candidates.reduce((first, second) => (second.value > first.value ? second : first)).row.city.name
 }
 
 /**

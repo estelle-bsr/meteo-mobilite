@@ -154,12 +154,13 @@ export function useTrip(trip: Trip, priority: Priority): TripResult {
   const routes = [walk, bike, car]
 
   const isPending =
-    routes.some((q) => q.isPending) ||
+    routes.some((route) => route.isPending) ||
     forecast.isPending ||
     air.isPending ||
     networks.isPending ||
     (network !== null && stations.isPending)
-  const error = (!forecast.data && forecast.error) || (routes.every((q) => q.isError && !q.data) ? walk.error : null)
+  const error =
+    (!forecast.data && forecast.error) || (routes.every((route) => route.isError && !route.data) ? walk.error : null)
   /**
    * Runs the failed requests again.
    */

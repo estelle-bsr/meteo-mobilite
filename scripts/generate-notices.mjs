@@ -55,8 +55,8 @@ function fontNotices() {
     }))
 }
 
-const notices = [...productionPackages().map(noticeOf).filter(Boolean), ...fontNotices()].sort((a, b) =>
-  a.id.localeCompare(b.id),
+const notices = [...productionPackages().map(noticeOf).filter(Boolean), ...fontNotices()].sort((first, second) =>
+  first.id.localeCompare(second.id),
 )
 const header = [
   'Avis de licences tierces — Météo & Mobilité',

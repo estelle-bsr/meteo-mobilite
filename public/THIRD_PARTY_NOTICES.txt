@@ -1,6 +1,6 @@
 Avis de licences tierces — Météo & Mobilité
 Bibliothèques et polices open source intégrées à l'application, avec le texte de leur licence.
-51 paquets et polices. Fichier généré par scripts/generate-notices.mjs : ne pas modifier à la main.
+50 paquets et polices. Fichier généré par scripts/generate-notices.mjs : ne pas modifier à la main.
 
 ==============================================================================
 @reduxjs/toolkit@2.16.0 — MIT
@@ -81,7 +81,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@tanstack/query-core@5.108.4 — MIT
+@tanstack/query-core@5.108.9 — MIT
 ==============================================================================
 
 MIT License
@@ -107,7 +107,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@tanstack/react-query@5.108.4 — MIT
+@tanstack/react-query@5.108.9 — MIT
 ==============================================================================
 
 MIT License
@@ -367,7 +367,7 @@ MIT License
     SOFTWARE
 
 ==============================================================================
-@types/react@19.3.3 — MIT
+@types/react@19.3.4 — MIT
 ==============================================================================
 
 MIT License
@@ -417,20 +417,6 @@ MIT License
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
-
-==============================================================================
-clsx@2.1.1 — MIT
-==============================================================================
-
-MIT License
-
-Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 csstype@3.2.4 — MIT
@@ -697,7 +683,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-es-toolkit@1.53.2 — MIT
+es-toolkit@1.54.0 — MIT
 ==============================================================================
 
 MIT License
@@ -749,7 +735,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-immer@11.2.14 — MIT
+immer@11.2.15 — MIT
 ==============================================================================
 
 MIT License
@@ -824,7 +810,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
-lucide-react@1.76.0 — ISC
+lucide-react@1.94.0 — ISC
 ==============================================================================
 
 ISC License
@@ -1172,7 +1158,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-recharts@3.11.1 — MIT
+recharts@3.11.3 — MIT
 ==============================================================================
 
 The MIT License (MIT)
@@ -1381,7 +1367,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-victory-vendor@37.4.1 — MIT AND ISC AND BSD-3-Clause
+victory-vendor@38.2.1 — MIT AND ISC AND BSD-3-Clause
 ==============================================================================
 
 The MIT License (MIT)

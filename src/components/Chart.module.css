@@ -2,6 +2,7 @@
    Charts (Recharts): container sizing, legend and screen-reader summary.
    ========================================================================== */
 
+/* --- Layout -------------------------------------------------------------- */
 .root {
   display: flex;
   flex: 1;
@@ -9,6 +10,7 @@
   min-height: 0;
 }
 
+/* --- Legend -------------------------------------------------------------- */
 .legend {
   display: flex;
   gap: var(--space-5);
@@ -38,6 +40,7 @@
   opacity: 0.6;
 }
 
+/* --- Plot area ----------------------------------------------------------- */
 /* Fixed height when stacked; fills the panel on the kiosk layout. */
 .plot {
   height: 14rem;
@@ -49,6 +52,7 @@
   height: auto;
 }
 
+/* --- Caption ------------------------------------------------------------- */
 .caption {
   composes: footnote from '../styles/shared.module.css';
   margin-top: var(--space-2);

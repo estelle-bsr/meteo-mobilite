@@ -34,8 +34,8 @@ describe('summarizeGrid', () => {
   })
 
   it('advises to act now in the least carbon-intensive third, to wait in the most', () => {
-    expect(summarizeGrid([50, 60, 70, 80, 90, 40].map((co2, i) => reading(i, co2)))!.advice).toBe('good')
-    expect(summarizeGrid([30, 35, 40, 45, 50, 90].map((co2, i) => reading(i, co2)))!.advice).toBe('avoid')
+    expect(summarizeGrid([50, 60, 70, 80, 90, 40].map((co2, index) => reading(index, co2)))!.advice).toBe('good')
+    expect(summarizeGrid([30, 35, 40, 45, 50, 90].map((co2, index) => reading(index, co2)))!.advice).toBe('avoid')
   })
 
   it('returns null without data', () => {

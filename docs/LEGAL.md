@@ -60,7 +60,7 @@ L'éditeur ne détenant aucune donnée, il n'y a rien à consulter, rectifier ou
 - **Données** : chaque source est citée avec ses conditions dans [CREDITS.md](../CREDITS.md) et dans l'application. Les sources qui l'exigent (Open-Meteo, OpenStreetMap, CoinGecko, RTE) sont aussi citées directement à l'écran, à côté de leurs données.
 - **Presse** : seuls les **titres** des articles franceinfo sont affichés, avec un lien vers l'article d'origine. Les résumés et les photos ne sont pas repris, car ils relèvent du droit voisin des éditeurs de presse (Code de la propriété intellectuelle, art. L218-2).
 - **Marques** : Google Maps, Waze, OpenStreetMap, franceinfo et les autres noms cités appartiennent à leurs propriétaires. L'application propose seulement des liens et n'est affiliée à aucun d'eux.
-- **Icônes et visuels** : icônes Lucide (ISC) ; les deux icônes dessinées pour le projet et la charte graphique appartiennent au projet.
+- **Icônes et visuels** : icônes Lucide (ISC) ; le logo, les deux icônes dessinées pour le projet et la charte graphique sont des créations originales qui appartiennent au projet.
 
 ## Limites de responsabilité
 

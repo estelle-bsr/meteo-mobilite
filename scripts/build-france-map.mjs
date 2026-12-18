@@ -49,7 +49,10 @@ const GEOCODING_CANDIDATES = 10
  * @param point [longitude, latitude].
  * @returns [x, y] in SVG units.
  */
-const project = ([lon, lat]) => [(lon - BOUNDS.lonMin) * COS * SCALE, (BOUNDS.latMax - lat) * SCALE]
+const project = ([longitude, latitude]) => [
+  (longitude - BOUNDS.lonMin) * COS * SCALE,
+  (BOUNDS.latMax - latitude) * SCALE,
+]
 
 /**
  * Converts a ring of coordinates into an SVG path command, dropping points that are too close.
