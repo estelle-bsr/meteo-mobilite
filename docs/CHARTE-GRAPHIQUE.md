@@ -93,6 +93,13 @@ Définis dans [`src/styles/shared.module.css`](../src/styles/shared.module.css) 
 
 Dessin original du projet (libre de droits, couvert par la licence du dépôt) : un soleil or champagne derrière un nuage blanc, au-dessus d'un trajet en pointillés qui évoque la mobilité, sur une tuile au dégradé prune → framboise. Il est défini dans [`src/components/Logo.tsx`](../src/components/Logo.tsx), qui lit ses couleurs dans les jetons, et repris tel quel dans [`public/favicon.svg`](../public/favicon.svg). Il reste lisible jusqu'à 16 px.
 
+| Fichier                                                         | Usage                                                                                        |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [`public/favicon.svg`](../public/favicon.svg)                   | Original, icône de l'onglet ; les PNG en sont tirés                                          |
+| [`public/logo.png`](../public/logo.png)                         | Logo en 512 × 512, fond transparent autour de la tuile                                       |
+| [`public/apple-touch-icon.png`](../public/apple-touch-icon.png) | Icône d'écran d'accueil iOS (180 × 180), sans angles arrondis : le système les ajoute        |
+| [`public/social-preview.png`](../public/social-preview.png)     | Aperçu des liens (1280 × 640) : démo en ligne, et dépôt GitHub (à choisir dans ses réglages) |
+
 ## Icônes
 
 Bibliothèque [Lucide](https://lucide.dev) (licence ISC), trait de 2 px, taille proportionnelle au texte. Deux icônes manquantes (pantalon, écharpe) ont été dessinées dans le même style : [`src/assets/icons`](../src/assets/icons).

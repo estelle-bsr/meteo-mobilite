@@ -1,3 +1,5 @@
+<img src="public/logo.png" alt="Logo de Météo &amp; Mobilité : un soleil derrière un nuage, au-dessus d'un trajet en pointillés" width="96">
+
 # Météo & Mobilité
 
 [![Vérifications](https://github.com/estelle-bsr/meteo-mobilite/actions/workflows/ci.yml/badge.svg)](https://github.com/estelle-bsr/meteo-mobilite/actions/workflows/ci.yml)
